@@ -1,0 +1,1344 @@
+{
+ "meta": {
+  "measured_at": "2026-12-09",
+  "source": "GitHub REST API (gh api repos/<owner>/<repo>)",
+  "note": "★는 인지도·채택도의 대리 지표일 뿐 품질·적합성 보증이 아니다. archived=true 는 유지보수 중단 — 신규 채택 금지, 대체 후보를 찾는다. 갱신: scripts/probe_codebases.py --update"
+ },
+ "domains": {
+  "finance": {
+   "title": "finance",
+   "codebases": [
+    {
+     "repo": "juspay/hyperswitch",
+     "what": "결제 오케스트레이션(PG 라우팅)",
+     "language": "Rust",
+     "stars": 46193,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "actualbudget/actual",
+     "what": "가계부·예산 앱(로컬 우선)",
+     "language": "TypeScript",
+     "stars": 30783,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "firefly-iii/firefly-iii",
+     "what": "개인 재무관리",
+     "language": "PHP",
+     "stars": 25453,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "tigerbeetle/tigerbeetle",
+     "what": "금융 거래 전용 분산 DB(초고속 원장)",
+     "language": "Zig",
+     "stars": 17679,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "midday-ai/midday",
+     "what": "소상공인 재무·인보이스 SaaS",
+     "language": "TypeScript",
+     "stars": 15157,
+     "license": "AGPL-3.0",
+     "pushed": "2026-06-13",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "getlago/lago",
+     "what": "사용량 기반 과금·빌링",
+     "language": "Go",
+     "stars": 10986,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "killbill/killbill",
+     "what": "구독·빌링 플랫폼",
+     "language": "Java",
+     "stars": 5888,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "apache/fineract",
+     "what": "코어뱅킹·대출·예금(마이크로파이낸스)",
+     "language": "Java",
+     "stars": 2716,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "formancehq/ledger",
+     "what": "프로그래머블 원장(복식부기) API",
+     "language": "Go",
+     "stars": 1509,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "blnkfinance/blnk",
+     "what": "원장·대사(reconciliation)",
+     "language": "Go",
+     "stars": 625,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "commerce": {
+   "title": "commerce",
+   "codebases": [
+    {
+     "repo": "medusajs/medusa",
+     "what": "헤드리스 커머스(모듈형)",
+     "language": "TypeScript",
+     "stars": 37721,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "bagisto/bagisto",
+     "what": "Laravel 커머스·멀티벤더",
+     "language": "PHP",
+     "stars": 28506,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "saleor/saleor",
+     "what": "GraphQL 헤드리스 커머스",
+     "language": "Python",
+     "stars": 23644,
+     "license": "BSD-3-Clause",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "spree/spree",
+     "what": "Rails 커머스",
+     "language": "Ruby",
+     "stars": 15882,
+     "license": "BSD-3-Clause",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "evershopcommerce/evershop",
+     "what": "TS 커머스(React)",
+     "language": "TypeScript",
+     "stars": 10584,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-01",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "vendurehq/vendure",
+     "what": "헤드리스 커머스(NestJS)",
+     "language": "TypeScript",
+     "stars": 8644,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "solidusio/solidus",
+     "what": "Rails 커머스(Spree 계열)",
+     "language": "Ruby",
+     "stars": 5349,
+     "license": "BSD-3-Clause",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "shopware/shopware",
+     "what": "엔터프라이즈 커머스",
+     "language": "PHP",
+     "stars": 3488,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "healthcare": {
+   "title": "healthcare",
+   "codebases": [
+    {
+     "repo": "openemr/openemr",
+     "what": "전자의무기록(EMR)·진료관리",
+     "language": "PHP",
+     "stars": 5679,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "medplum/medplum",
+     "what": "FHIR 헬스케어 개발 플랫폼",
+     "language": "TypeScript",
+     "stars": 2852,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "hapifhir/hapi-fhir",
+     "what": "FHIR 서버·라이브러리",
+     "language": "Java",
+     "stars": 2465,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "openmrs/openmrs-core",
+     "what": "의료기록 시스템",
+     "language": "Java",
+     "stars": 2019,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "ohcnetwork/care",
+     "what": "병상·환자 관리(공공의료)",
+     "language": "Python",
+     "stars": 431,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "logistics": {
+   "title": "logistics",
+   "codebases": [
+    {
+     "repo": "frappe/erpnext",
+     "what": "ERP(재고·구매·생산)",
+     "language": "Python",
+     "stars": 42011,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "traccar/traccar",
+     "what": "GPS 차량 추적",
+     "language": "Java",
+     "stars": 8288,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "Project-OSRM/osrm-backend",
+     "what": "고속 경로 엔진",
+     "language": "C++",
+     "stars": 8280,
+     "license": "BSD-2-Clause",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "graphhopper/graphhopper",
+     "what": "경로 탐색 엔진",
+     "language": "Java",
+     "stars": 6847,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "valhalla/valhalla",
+     "what": "경로·등시선 엔진",
+     "language": "C++",
+     "stars": 6531,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "fleetbase/fleetbase",
+     "what": "물류·배송 운영 플랫폼",
+     "language": "JavaScript",
+     "stars": 5110,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "manufacturing": {
+   "title": "manufacturing",
+   "codebases": [
+    {
+     "repo": "odoo/odoo",
+     "what": "ERP·MES 연계",
+     "language": "Python",
+     "stars": 56398,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "frappe/erpnext",
+     "what": "ERP(재고·구매·생산)",
+     "language": "Python",
+     "stars": 42011,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "node-red/node-red",
+     "what": "IoT·자동화 플로우",
+     "language": "JavaScript",
+     "stars": 23960,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "timescale/timescaledb",
+     "what": "PostgreSQL 시계열 확장",
+     "language": "C",
+     "stars": 23940,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "thingsboard/thingsboard",
+     "what": "IoT 플랫폼(디바이스·대시보드)",
+     "language": "Java",
+     "stars": 22769,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "emqx/emqx",
+     "what": "MQTT 브로커(대규모 IoT)",
+     "language": "Erlang",
+     "stars": 16995,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "apache/iotdb",
+     "what": "산업 시계열 DB",
+     "language": "Java",
+     "stars": 6443,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "govtech": {
+   "title": "govtech",
+   "codebases": [
+    {
+     "repo": "ckan/ckan",
+     "what": "공공 데이터 포털",
+     "language": "Python",
+     "stars": 5174,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "decidim/decidim",
+     "what": "시민 참여 플랫폼",
+     "language": "Ruby",
+     "stars": 1863,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "consuldemocracy/consuldemocracy",
+     "what": "전자 민원·참여예산",
+     "language": "Ruby",
+     "stars": 1565,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "nordic-institute/X-Road",
+     "what": "기관 간 데이터 교환 계층",
+     "language": "Java",
+     "stars": 883,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "eGovFramework/egovframe-runtime",
+     "what": "전자정부 표준프레임워크(국내 공공 표준)",
+     "language": "Java",
+     "stars": 50,
+     "license": "Apache-2.0",
+     "pushed": "2026-11-17",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "edtech": {
+   "title": "edtech",
+   "codebases": [
+    {
+     "repo": "openedx/openedx-platform",
+     "what": "MOOC 플랫폼",
+     "language": "Python",
+     "stars": 8267,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "moodle/moodle",
+     "what": "LMS",
+     "language": "PHP",
+     "stars": 7697,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "instructure/canvas-lms",
+     "what": "LMS",
+     "language": "Ruby",
+     "stars": 6944,
+     "license": "AGPL-3.0",
+     "pushed": "2026-11-10",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "frappe/lms",
+     "what": "LMS(경량)",
+     "language": "Python",
+     "stars": 3472,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "chamilo/chamilo-lms",
+     "what": "LMS",
+     "language": "PHP",
+     "stars": 1050,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "media-gaming": {
+   "title": "media-gaming",
+   "codebases": [
+    {
+     "repo": "godotengine/godot",
+     "what": "게임 엔진",
+     "language": "C++",
+     "stars": 121826,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "jellyfin/jellyfin",
+     "what": "미디어 서버·스트리밍",
+     "language": "C#",
+     "stars": 60322,
+     "license": "GPL-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "livekit/livekit",
+     "what": "WebRTC 실시간 영상·음성",
+     "language": "Go",
+     "stars": 22604,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "Chocobozzz/PeerTube",
+     "what": "분산 동영상 플랫폼",
+     "language": "TypeScript",
+     "stars": 15476,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "heroiclabs/nakama",
+     "what": "게임 서버(매치·리더보드)",
+     "language": "Go",
+     "stars": 13843,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-04",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "owncast/owncast",
+     "what": "라이브 스트리밍 서버",
+     "language": "Go",
+     "stars": 11740,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "colyseus/colyseus",
+     "what": "실시간 멀티플레이 서버",
+     "language": "TypeScript",
+     "stars": 7635,
+     "license": "MIT",
+     "pushed": "2026-11-28",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "ict-saas": {
+   "title": "ict-saas",
+   "codebases": [
+    {
+     "repo": "n8n-io/n8n",
+     "what": "워크플로 자동화",
+     "language": "TypeScript",
+     "stars": 213614,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "langgenius/dify",
+     "what": "LLM 앱·RAG 플랫폼",
+     "language": "Python",
+     "stars": 162731,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "supabase/supabase",
+     "what": "BaaS(Postgres·Auth·Storage)",
+     "language": "TypeScript",
+     "stars": 116032,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "strapi/strapi",
+     "what": "헤드리스 CMS",
+     "language": "TypeScript",
+     "stars": 73696,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "makeplane/plane",
+     "what": "프로젝트 관리",
+     "language": "TypeScript",
+     "stars": 64004,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "pocketbase/pocketbase",
+     "what": "단일 바이너리 BaaS",
+     "language": "Go",
+     "stars": 61629,
+     "license": "MIT",
+     "pushed": "2026-10-26",
+     "archived": true,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "go-gitea/gitea",
+     "what": "설치형 Git 서비스",
+     "language": "Go",
+     "stars": 59571,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "appwrite/appwrite",
+     "what": "BaaS",
+     "language": "TypeScript",
+     "stars": 58964,
+     "license": "BSD-3-Clause",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "calcom/cal.diy",
+     "what": "일정 예약",
+     "language": "TypeScript",
+     "stars": 50698,
+     "license": "MIT",
+     "pushed": "2026-11-13",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "mattermost/mattermost",
+     "what": "협업 메신저(설치형)",
+     "language": "TypeScript",
+     "stars": 39837,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "directus/directus",
+     "what": "헤드리스 CMS·데이터 API",
+     "language": "TypeScript",
+     "stars": 39077,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "keycloak/keycloak",
+     "what": "인증·SSO·IAM",
+     "language": "Java",
+     "stars": 38306,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "temporalio/temporal",
+     "what": "내구성 워크플로 엔진",
+     "language": "Go",
+     "stars": 24971,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "zitadel/zitadel",
+     "what": "인증·IAM",
+     "language": "Go",
+     "stars": 15749,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "agriculture": {
+   "title": "agriculture",
+   "codebases": [
+    {
+     "repo": "thingsboard/thingsboard",
+     "what": "IoT 플랫폼(디바이스·대시보드)",
+     "language": "Java",
+     "stars": 22769,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "farmOS/farmOS",
+     "what": "농장 관리",
+     "language": "PHP",
+     "stars": 1399,
+     "license": "GPL-2.0",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "FarmBot/Farmbot-Web-App",
+     "what": "농업 로봇 제어",
+     "language": "TypeScript",
+     "stars": 984,
+     "license": "MIT",
+     "pushed": "2026-12-05",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "construction": {
+   "title": "construction",
+   "codebases": [
+    {
+     "repo": "IfcOpenShell/IfcOpenShell",
+     "what": "IFC/BIM 처리",
+     "language": "C++",
+     "stars": 3035,
+     "license": "LGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "opensourceBIM/BIMserver",
+     "what": "BIM 서버",
+     "language": "Java",
+     "stars": 1782,
+     "license": "AGPL-3.0",
+     "pushed": "2026-03-13",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "ThatOpen/engine_web-ifc",
+     "what": "웹 IFC 파서",
+     "language": "TypeScript",
+     "stars": 1117,
+     "license": "MPL-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "xeokit/xeokit-sdk",
+     "what": "웹 BIM 뷰어",
+     "language": "HTML",
+     "stars": 972,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "hospitality": {
+   "title": "hospitality",
+   "codebases": [
+    {
+     "repo": "Qloapps/QloApps",
+     "what": "호텔 예약·PMS",
+     "language": "PHP",
+     "stars": 14596,
+     "license": "OSL-3.0",
+     "pushed": "2026-11-20",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "tastyigniter/TastyIgniter",
+     "what": "음식점 주문·예약",
+     "language": "PHP",
+     "stars": 3903,
+     "license": "MIT",
+     "pushed": "2026-11-30",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "openfoodfoundation/openfoodnetwork",
+     "what": "로컬 푸드 마켓플레이스",
+     "language": "Ruby",
+     "stars": 1310,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "energy-utilities": {
+   "title": "energy-utilities",
+   "codebases": [
+    {
+     "repo": "home-assistant/core",
+     "what": "홈 자동화·에너지 모니터링",
+     "language": "Python",
+     "stars": 92799,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "evcc-io/evcc",
+     "what": "EV 충전·태양광 제어",
+     "language": "Go",
+     "stars": 7711,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "OpenEMS/openems",
+     "what": "에너지 관리 시스템(EMS)",
+     "language": "Java",
+     "stars": 1658,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "e2nIEE/pandapower",
+     "what": "전력망 해석",
+     "language": "Python",
+     "stars": 1343,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "steve-community/steve",
+     "what": "OCPP 충전소 관리",
+     "language": "Java",
+     "stars": 1156,
+     "license": "GPL-3.0",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "PowerGridModel/power-grid-model",
+     "what": "전력망 계산 엔진",
+     "language": "C++",
+     "stars": 262,
+     "license": "MPL-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "platform": {
+   "title": "플랫폼 빌딩블록(업종 공통)",
+   "codebases": [
+    {
+     "repo": "vercel/next.js",
+     "what": "React 풀스택 프레임워크",
+     "language": "JavaScript",
+     "stars": 144064,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "fastapi/fastapi",
+     "what": "Python 웹 프레임워크",
+     "language": "Python",
+     "stars": 105380,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "gin-gonic/gin",
+     "what": "Go 웹 프레임워크",
+     "language": "Go",
+     "stars": 89781,
+     "license": "MIT",
+     "pushed": "2026-11-28",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "spring-projects/spring-boot",
+     "what": "Java 백엔드 프레임워크",
+     "language": "Java",
+     "stars": 82012,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "grafana/grafana",
+     "what": "대시보드·관측",
+     "language": "Go",
+     "stars": 78568,
+     "license": "AGPL-3.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "nestjs/nest",
+     "what": "TS 백엔드 프레임워크",
+     "language": "TypeScript",
+     "stars": 77338,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "prometheus/prometheus",
+     "what": "메트릭 모니터링",
+     "language": "Go",
+     "stars": 68490,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "traefik/traefik",
+     "what": "리버스 프록시·인그레스",
+     "language": "Go",
+     "stars": 66073,
+     "license": "MIT",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "minio/minio",
+     "what": "S3 호환 오브젝트 스토리지",
+     "language": "Go",
+     "stars": 61310,
+     "license": "AGPL-3.0",
+     "pushed": "2026-04-24",
+     "archived": true,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "meilisearch/meilisearch",
+     "what": "검색 엔진",
+     "language": "Rust",
+     "stars": 60178,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "milvus-io/milvus",
+     "what": "벡터 DB",
+     "language": "Go",
+     "stars": 46837,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "Kong/kong",
+     "what": "API 게이트웨이",
+     "language": "Lua",
+     "stars": 44471,
+     "license": "Apache-2.0",
+     "pushed": "2026-11-23",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "qdrant/qdrant",
+     "what": "벡터 DB",
+     "language": "Rust",
+     "stars": 35947,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "honojs/hono",
+     "what": "TS 경량 웹 프레임워크(엣지)",
+     "language": "TypeScript",
+     "stars": 33477,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "tokio-rs/axum",
+     "what": "Rust 웹 프레임워크",
+     "language": "Rust",
+     "stars": 28255,
+     "license": "MIT",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "typesense/typesense",
+     "what": "검색 엔진",
+     "language": "C++",
+     "stars": 27212,
+     "license": "GPL-3.0",
+     "pushed": "2026-11-27",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "nats-io/nats-server",
+     "what": "메시징·스트리밍",
+     "language": "Go",
+     "stars": 21400,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "apache/apisix",
+     "what": "API 게이트웨이",
+     "language": "Lua",
+     "stars": 17415,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "ory/kratos",
+     "what": "인증",
+     "language": "Go",
+     "stars": 14036,
+     "license": "Apache-2.0",
+     "pushed": "2026-07-29",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "redpanda-data/redpanda",
+     "what": "Kafka 호환 스트리밍",
+     "language": "C++",
+     "stars": 12672,
+     "license": "-",
+     "pushed": "2026-11-12",
+     "archived": true,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "centrifugal/centrifugo",
+     "what": "실시간 메시징(WebSocket)",
+     "language": "Go",
+     "stars": 11083,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  },
+  "airgap-toolchain": {
+   "title": "폐쇄망·하이브리드 개발·배포 도구",
+   "codebases": [
+    {
+     "repo": "ollama/ollama",
+     "what": "로컬 LLM 실행(폐쇄망 코딩 보조)",
+     "language": "Go",
+     "stars": 189706,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "ggml-org/llama.cpp",
+     "what": "CPU/소형 GPU LLM 추론",
+     "language": "C++",
+     "stars": 138423,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "vllm-project/vllm",
+     "what": "고성능 LLM 서빙(사내 GPU)",
+     "language": "Python",
+     "stars": 98551,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "go-gitea/gitea",
+     "what": "설치형 Git + Actions 호환 CI",
+     "language": "Go",
+     "stars": 59571,
+     "license": "MIT",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "aquasecurity/trivy",
+     "what": "취약점·라이선스·시크릿 스캔(오프라인 DB)",
+     "language": "Go",
+     "stars": 40113,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "rustfs/rustfs",
+     "what": "S3 호환 오브젝트 스토리지(MinIO 대안)",
+     "language": "Rust",
+     "stars": 37078,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "continuedev/continue",
+     "what": "IDE AI 코딩 보조(로컬 모델 연결)",
+     "language": "TypeScript",
+     "stars": 36641,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "seaweedfs/seaweedfs",
+     "what": "S3 호환 오브젝트 스토리지(MinIO 대안)",
+     "language": "Go",
+     "stars": 36488,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "TabbyML/tabby",
+     "what": "설치형 AI 코딩 보조 서버",
+     "language": "Rust",
+     "stars": 33945,
+     "license": "NOASSERTION",
+     "pushed": "2026-06-30",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "goharbor/harbor",
+     "what": "컨테이너 이미지 레지스트리(복제·서명·취약점 스캔)",
+     "language": "Go",
+     "stars": 30148,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "verdaccio/verdaccio",
+     "what": "npm 사설 레지스트리·프록시",
+     "language": "TypeScript",
+     "stars": 18041,
+     "license": "MIT",
+     "pushed": "2026-12-06",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "ceph/ceph",
+     "what": "분산 스토리지(RGW S3)",
+     "language": "C++",
+     "stars": 17307,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "rust-lang/cargo",
+     "what": "cargo vendor — 의존성 반입 번들",
+     "language": "Rust",
+     "stars": 15904,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "distribution/distribution",
+     "what": "OCI 레지스트리(경량)",
+     "language": "Go",
+     "stars": 10717,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "anchore/syft",
+     "what": "SBOM 생성(CycloneDX/SPDX)",
+     "language": "Go",
+     "stars": 10040,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-04",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "woodpecker-ci/woodpecker",
+     "what": "설치형 CI",
+     "language": "Go",
+     "stars": 8354,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "sigstore/cosign",
+     "what": "아티팩트·이미지 서명",
+     "language": "Go",
+     "stars": 6512,
+     "license": "Apache-2.0",
+     "pushed": "2026-12-08",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "gomods/athens",
+     "what": "Go 모듈 프록시(GOPROXY)",
+     "language": "Go",
+     "stars": 4835,
+     "license": "MIT",
+     "pushed": "2026-12-07",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "sonatype/nexus-public",
+     "what": "범용 저장소 관리(Maven·npm·PyPI·Docker)",
+     "language": "Java",
+     "stars": 2724,
+     "license": "EPL-1.0",
+     "pushed": "2026-12-04",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "pypiserver/pypiserver",
+     "what": "경량 PyPI 서버",
+     "language": "Python",
+     "stars": 2086,
+     "license": "NOASSERTION",
+     "pushed": "2026-12-01",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "devpi/devpi",
+     "what": "PyPI 미러·사설 인덱스",
+     "language": "Python",
+     "stars": 1260,
+     "license": "-",
+     "pushed": "2026-11-09",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    },
+    {
+     "repo": "panamax-rs/panamax",
+     "what": "crates.io 미러(유지보수 느림 — cargo vendor 우선)",
+     "language": "Rust",
+     "stars": 567,
+     "license": "Apache-2.0",
+     "pushed": "2024-06-06",
+     "archived": false,
+     "measured_at": "2026-12-09"
+    }
+   ]
+  }
+ }
+}

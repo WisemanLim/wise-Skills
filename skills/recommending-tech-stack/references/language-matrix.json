@@ -1,0 +1,768 @@
+{
+ "meta": {
+  "updated": "2026-12-09",
+  "scale": "1(낮음)~5(높음). 점수는 아래 근거를 요약한 판단값이며 측정값이 아니다 — 근거·출처를 함께 보고한다.",
+  "sources": {
+   "tiobe": "https://www.tiobe.com/tiobe-index/ (TIOBE Index for December 2026)",
+   "octoverse_2025": "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/ (TypeScript, 2025-08 GitHub 최다 사용 언어)",
+   "octoverse_2026": "https://www.techrepublic.com/article/news-github-octoverse-2026-typescript-rust/ (TypeScript 1위 유지, Rust +162% 최고 성장 — 2차 보도)",
+   "agent_bench": "https://github.com/mame/ai-coding-lang-bench (Claude Code, 15개 언어 × 20회, 소규모 과제: Python 40/40 74.6s $0.38 · JS 40/40 81.1s · Go 40/40 101.6s $0.50 · Rust 38/40 113.7s $0.54 · Java 40/40 115.4s · TS 40/40 133.0s $0.62 · C 155.8s)",
+   "agent_tokens": "https://arxiv.org/abs/2607.22807 (2026-07, LiveCodeBench 100문제·5개 모델: Python 대비 출력 토큰 Java 0.85~1.34×, Rust 1.07~1.57×)",
+   "stars": "references/reference-codebases.json (2026-12-09 gh api 실측)"
+  },
+  "tiobe_note": "TIOBE 는 검색엔진 언급량 지표다. TypeScript 는 JavaScript 와 따로 집계돼 #42(0.23%)로 낮게 나오므로 GitHub Octoverse(기여자 수 1위)와 함께 본다.",
+  "vibe_note": "바이브 코딩 적합도 = 학습 데이터 양 + 에이전트 반복 속도(소규모 벤치) + 타입·컴파일러 피드백(대규모 코드에서 오류를 조기에 잡음) + 관용구 일관성. 소규모 벤치에선 동적 언어가 빠르지만, 수만 줄 이상·장기 유지보수에선 정적 타입 언어가 에이전트 수정의 안전망이 된다 — 그래서 TS·Go 를 높게, Rust 는 '느리지만 컴파일되면 안전'으로 평가한다."
+ },
+ "criteria": {
+  "performance": "처리량·지연·메모리 사용량(런타임/GC 특성)",
+  "security": "메모리 안전·타입 안전·공급망(의존성 수·서명·취약점 도구)·보안 패치 체계",
+  "scalability": "동시성 모델·수평 확장·컨테이너 자원 효율·장기 유지보수성",
+  "vibe_coding": "AI 코딩 에이전트 활용도(학습 데이터·반복 속도·타입/컴파일러 피드백·일관성)",
+  "airgap": "폐쇄망 배포 용이성(산출물 형태·의존성 미러/반입 난이도·네이티브 빌드 의존)",
+  "talent_kr": "국내 인력·생태계·공공/금융 레퍼런스(유지보수 인력 확보 가능성)"
+ },
+ "priority_policy": {
+  "description": "wise-Skills 개발 표준 우선순위 — 근거 점수와 별개로 가산(투명하게 표시). 1군: Rust·Go·Node(TypeScript). 2군: Python(ML·데이터·RAG 전용 역할). 3군: Java/Kotlin·C#·C/C++(레거시·공공 표준·네이티브 등 조건부).",
+  "bonus": {
+   "rust": 0.35,
+   "go": 0.35,
+   "typescript": 0.35,
+   "python": 0.1,
+   "java": 0,
+   "kotlin": 0,
+   "csharp": 0,
+   "cpp": 0,
+   "dart": 0,
+   "swift": 0
+  },
+  "tie_break": [
+   "typescript",
+   "go",
+   "rust",
+   "python",
+   "java",
+   "kotlin",
+   "csharp",
+   "cpp",
+   "dart",
+   "swift"
+  ]
+ },
+ "weights": {
+  "default": {
+   "performance": 0.15,
+   "security": 0.2,
+   "scalability": 0.15,
+   "vibe_coding": 0.2,
+   "airgap": 0.1,
+   "talent_kr": 0.2
+  },
+  "mode_delta": {
+   "internet": {},
+   "hybrid": {
+    "airgap": 0.05,
+    "security": 0.05,
+    "vibe_coding": -0.05,
+    "talent_kr": -0.05
+   },
+   "closed": {
+    "airgap": 0.2,
+    "security": 0.05,
+    "vibe_coding": -0.1,
+    "talent_kr": -0.05,
+    "performance": -0.05,
+    "scalability": -0.05
+   }
+  },
+  "focus_delta": {
+   "performance": {
+    "performance": 0.1,
+    "talent_kr": -0.05,
+    "vibe_coding": -0.05
+   },
+   "security": {
+    "security": 0.1,
+    "talent_kr": -0.05,
+    "vibe_coding": -0.05
+   },
+   "scalability": {
+    "scalability": 0.1,
+    "talent_kr": -0.05,
+    "vibe_coding": -0.05
+   },
+   "vibe": {
+    "vibe_coding": 0.1,
+    "performance": -0.05,
+    "airgap": -0.05
+   }
+  }
+ },
+ "languages": {
+  "rust": {
+   "title": "Rust",
+   "tiobe": {
+    "rank": 9,
+    "rating": "1.69%",
+    "change": "+0.39%"
+   },
+   "profiles": [
+    "rust-axum"
+   ],
+   "roles": [
+    "core",
+    "api",
+    "edge",
+    "worker",
+    "desktop"
+   ],
+   "scores": {
+    "performance": 5,
+    "security": 5,
+    "scalability": 5,
+    "vibe_coding": 3,
+    "airgap": 5,
+    "talent_kr": 2
+   },
+   "why": {
+    "performance": "GC 없음·제로 코스트 추상화, C/C++ 수준",
+    "security": "컴파일 타임 메모리·스레드 안전(미국 CISA/NSA 메모리 안전 언어 권고), cargo audit",
+    "scalability": "tokio 비동기, 낮은 메모리로 고밀도 배치",
+    "vibe_coding": "엄격한 컴파일러가 에이전트 오류를 차단하지만 반복이 느림(벤치 38/40·113.7s, 토큰 1.07~1.57×)",
+    "airgap": "정적 단일 바이너리, cargo vendor 로 의존성 번들 반입",
+    "talent_kr": "국내 인력 적음, 학습 곡선 가파름"
+   },
+   "ecosystem": [
+    "tokio-rs/axum ★28,255",
+    "qdrant/qdrant ★35,947",
+    "meilisearch/meilisearch ★60,178",
+    "juspay/hyperswitch ★46,193",
+    "rustfs/rustfs ★37,078"
+   ]
+  },
+  "go": {
+   "title": "Go",
+   "tiobe": {
+    "rank": 13,
+    "rating": "1.40%",
+    "change": "+0.03%"
+   },
+   "profiles": [
+    "go-gin"
+   ],
+   "roles": [
+    "core",
+    "api",
+    "worker",
+    "infra",
+    "cli"
+   ],
+   "scores": {
+    "performance": 4,
+    "security": 4,
+    "scalability": 5,
+    "vibe_coding": 4,
+    "airgap": 5,
+    "talent_kr": 3
+   },
+   "why": {
+    "performance": "컴파일 네이티브 + 경량 GC, 고동시성 I/O 에 강함",
+    "security": "메모리 안전, 표준 라이브러리 중심(의존성 적음), govulncheck·모듈 체크섬 DB",
+    "scalability": "goroutine 동시성, 컨테이너·클라우드 네이티브 인프라의 사실상 표준(K8s·Prometheus·Grafana)",
+    "vibe_coding": "단순·일관된 관용구로 AI 출력 편차가 작음, 벤치 40/40(101.6s·$0.50)",
+    "airgap": "정적 단일 바이너리, GOPROXY(Athens)·go mod vendor",
+    "talent_kr": "클라우드·인프라 직군 중심으로 증가"
+   },
+   "ecosystem": [
+    "gin-gonic/gin ★89,781",
+    "grafana/grafana ★78,568",
+    "traefik/traefik ★66,073",
+    "go-gitea/gitea ★59,571",
+    "livekit/livekit ★22,604",
+    "temporalio/temporal ★24,971"
+   ]
+  },
+  "typescript": {
+   "title": "TypeScript (Node.js)",
+   "tiobe": {
+    "rank": 42,
+    "rating": "0.23%",
+    "note": "JavaScript #6 2.72% 별도 집계 — GitHub 기여자 수 1위(Octoverse 2025·2026)"
+   },
+   "profiles": [
+    "node-next-nest",
+    "react-spa",
+    "react-native-app"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "bff",
+    "realtime",
+    "mobile"
+   ],
+   "scores": {
+    "performance": 3,
+    "security": 3,
+    "scalability": 3,
+    "vibe_coding": 5,
+    "airgap": 2,
+    "talent_kr": 5
+   },
+   "why": {
+    "performance": "V8 JIT, I/O 위주엔 충분·CPU 집약엔 약함",
+    "security": "타입 안전, 그러나 npm 의존성 트리가 커 공급망 위험(lockfile·SCA 필수)",
+    "scalability": "이벤트 루프 단일 스레드 — 수평 확장으로 해결, 프론트와 언어 공유로 조직 확장성 높음",
+    "vibe_coding": "GitHub 최다 언어(학습 데이터 최대), 타입이 대규모 코드 수정의 안전망, 프론트·백 단일 언어",
+    "airgap": "node_modules 대용량·네이티브 애드온 → Verdaccio 미러 + pnpm 오프라인 스토어 필요",
+    "talent_kr": "프론트·풀스택 인력 가장 풍부"
+   },
+   "ecosystem": [
+    "n8n-io/n8n ★213,614",
+    "vercel/next.js ★144,064",
+    "supabase/supabase ★116,032",
+    "nestjs/nest ★77,338",
+    "medusajs/medusa ★37,721",
+    "honojs/hono ★33,477"
+   ]
+  },
+  "python": {
+   "title": "Python",
+   "tiobe": {
+    "rank": 1,
+    "rating": "22.49%",
+    "change": "-1.15%"
+   },
+   "profiles": [
+    "python-fastapi",
+    "bio-rag-research"
+   ],
+   "roles": [
+    "ml",
+    "data",
+    "rag",
+    "api",
+    "etl"
+   ],
+   "scores": {
+    "performance": 2,
+    "security": 3,
+    "scalability": 2,
+    "vibe_coding": 5,
+    "airgap": 2,
+    "talent_kr": 5
+   },
+   "why": {
+    "performance": "인터프리터·GIL(3.13 free-threaded 실험), 수치 연산은 C 확장에 의존",
+    "security": "동적 타입, PyPI 공급망 위험, 타입 힌트+mypy 로 보완",
+    "scalability": "프로세스 단위 확장, 대규모 코드베이스 유지보수 비용 큼",
+    "vibe_coding": "벤치 최고 수준(40/40·74.6s·$0.38), 토큰 효율 최고, AI/데이터 생태계 독보적",
+    "airgap": "플랫폼별 wheel·네이티브 의존(CUDA 등) → devpi/pip download 번들",
+    "talent_kr": "데이터·AI 인력 풍부"
+   },
+   "ecosystem": [
+    "langgenius/dify ★162,731",
+    "fastapi/fastapi ★105,380",
+    "home-assistant/core ★92,799",
+    "odoo/odoo ★56,398",
+    "vllm-project/vllm ★98,551"
+   ]
+  },
+  "java": {
+   "title": "Java (Spring)",
+   "tiobe": {
+    "rank": 3,
+    "rating": "9.39%",
+    "change": "+0.69%"
+   },
+   "profiles": [
+    "java-spring"
+   ],
+   "roles": [
+    "api",
+    "enterprise",
+    "public",
+    "batch"
+   ],
+   "scores": {
+    "performance": 4,
+    "security": 4,
+    "scalability": 4,
+    "vibe_coding": 4,
+    "airgap": 3,
+    "talent_kr": 5
+   },
+   "why": {
+    "performance": "JIT·성숙한 GC, 가상 스레드(21+)",
+    "security": "메모리·타입 안전, 국내 보안 점검 도구·가이드 풍부",
+    "scalability": "엔터프라이즈 검증, 메모리 사용량 큼",
+    "vibe_coding": "학습 데이터 풍부, 벤치 40/40(115.4s), 보일러플레이트 많음",
+    "airgap": "fat jar 단일 산출물, Maven 의존성은 Nexus 미러",
+    "talent_kr": "공공(전자정부 표준프레임워크)·금융 코어 표준, 인력 최다"
+   },
+   "ecosystem": [
+    "spring-projects/spring-boot ★82,012",
+    "keycloak/keycloak ★38,306",
+    "thingsboard/thingsboard ★22,769",
+    "apache/fineract ★2,716",
+    "eGovFramework/egovframe-runtime ★50"
+   ]
+  },
+  "kotlin": {
+   "title": "Kotlin",
+   "tiobe": {
+    "rank": 35,
+    "rating": "0.35%"
+   },
+   "profiles": [
+    "android-compose",
+    "java-spring"
+   ],
+   "roles": [
+    "mobile",
+    "api",
+    "enterprise"
+   ],
+   "scores": {
+    "performance": 4,
+    "security": 4,
+    "scalability": 4,
+    "vibe_coding": 3,
+    "airgap": 3,
+    "talent_kr": 4
+   },
+   "why": {
+    "performance": "JVM 동일",
+    "security": "null 안전·JVM",
+    "scalability": "코루틴",
+    "vibe_coding": "Java 대비 학습 데이터 적음",
+    "airgap": "Gradle 의존성 미러 필요",
+    "talent_kr": "Android·Spring 인력"
+   },
+   "ecosystem": []
+  },
+  "csharp": {
+   "title": "C# (.NET)",
+   "tiobe": {
+    "rank": 5,
+    "rating": "2.99%",
+    "change": "-4.27%"
+   },
+   "profiles": [
+    "csharp-dotnet"
+   ],
+   "roles": [
+    "api",
+    "enterprise",
+    "desktop",
+    "game"
+   ],
+   "scores": {
+    "performance": 4,
+    "security": 4,
+    "scalability": 4,
+    "vibe_coding": 4,
+    "airgap": 3,
+    "talent_kr": 3
+   },
+   "why": {
+    "performance": "JIT/AOT",
+    "security": "메모리·타입 안전",
+    "scalability": "async/await",
+    "vibe_coding": "학습 데이터 풍부",
+    "airgap": "self-contained publish, NuGet 미러",
+    "talent_kr": "제조·게임(Unity)·MS 생태계"
+   },
+   "ecosystem": [
+    "jellyfin/jellyfin ★60,322"
+   ]
+  },
+  "cpp": {
+   "title": "C/C++",
+   "tiobe": {
+    "rank": 4,
+    "rating": "8.04% (C 12.13% #2)"
+   },
+   "profiles": [
+    "cpp-cmake"
+   ],
+   "roles": [
+    "native",
+    "edge",
+    "engine"
+   ],
+   "scores": {
+    "performance": 5,
+    "security": 2,
+    "scalability": 4,
+    "vibe_coding": 2,
+    "airgap": 3,
+    "talent_kr": 3
+   },
+   "why": {
+    "performance": "최고 수준",
+    "security": "메모리 안전 미보장(취약점 다수의 원인)",
+    "scalability": "수동 자원 관리",
+    "vibe_coding": "벤치 C 155.8s·$0.74, UB 위험",
+    "airgap": "vcpkg/conan 벤더링",
+    "talent_kr": "임베디드·게임 엔진"
+   },
+   "ecosystem": [
+    "godotengine/godot ★121,826",
+    "ggml-org/llama.cpp ★138,423",
+    "timescale/timescaledb ★23,940"
+   ]
+  },
+  "dart": {
+   "title": "Dart (Flutter)",
+   "tiobe": {
+    "rank": 18,
+    "rating": "0.94%",
+    "change": "+0.29%"
+   },
+   "profiles": [
+    "flutter-app"
+   ],
+   "roles": [
+    "mobile"
+   ],
+   "scores": {
+    "performance": 3,
+    "security": 4,
+    "scalability": 2,
+    "vibe_coding": 3,
+    "airgap": 3,
+    "talent_kr": 3
+   },
+   "why": {
+    "performance": "AOT 네이티브",
+    "security": "null 안전",
+    "scalability": "서버 용도 드묾",
+    "vibe_coding": "Flutter 위젯 패턴 일관",
+    "airgap": "pub 캐시 반입",
+    "talent_kr": "크로스플랫폼 앱 인력 증가"
+   },
+   "ecosystem": []
+  },
+  "swift": {
+   "title": "Swift",
+   "tiobe": {
+    "rank": 16,
+    "rating": "0.97%",
+    "change": "+0.10%"
+   },
+   "profiles": [
+    "ios-swiftui"
+   ],
+   "roles": [
+    "mobile"
+   ],
+   "scores": {
+    "performance": 4,
+    "security": 4,
+    "scalability": 2,
+    "vibe_coding": 3,
+    "airgap": 3,
+    "talent_kr": 3
+   },
+   "why": {
+    "performance": "네이티브",
+    "security": "메모리 안전(ARC)",
+    "scalability": "서버 용도 드묾",
+    "vibe_coding": "Swift 6 동시성 변화로 학습 데이터 편차",
+    "airgap": "SwiftPM 캐시",
+    "talent_kr": "iOS 인력"
+   },
+   "ecosystem": []
+  }
+ },
+ "roles": {
+  "web": {
+   "title": "웹 프론트엔드",
+   "candidates": [
+    "typescript"
+   ],
+   "rule": "항상 TypeScript(React/Next.js). SSR 불필요 콘솔은 react-spa.",
+   "weight_delta": {}
+  },
+  "api": {
+   "title": "API·BFF·일반 백엔드",
+   "candidates": [
+    "typescript",
+    "go",
+    "rust",
+    "java",
+    "kotlin",
+    "csharp",
+    "python"
+   ],
+   "weight_delta": {
+    "vibe_coding": 0.15,
+    "talent_kr": 0.1,
+    "performance": -0.1
+   },
+   "rule": "일반 CRUD·BFF 는 반복 속도·인력이 중요 — 성능 한계가 PRD 에 명시되면 core 역할로 분리"
+  },
+  "core": {
+   "title": "고처리량·저지연 코어(결제·매칭·스트리밍)",
+   "candidates": [
+    "go",
+    "rust",
+    "java",
+    "cpp"
+   ],
+   "weight_delta": {
+    "performance": 0.15,
+    "scalability": 0.1,
+    "talent_kr": -0.1,
+    "vibe_coding": -0.05
+   },
+   "rule": "지연·처리량·메모리 안전이 요구사항일 때만 별도 서비스로 분리(Rust 우선, 인력·일정 제약 시 Go)"
+  },
+  "worker": {
+   "title": "큐 소비자·배치·재색인 워커",
+   "candidates": [
+    "go",
+    "rust",
+    "python",
+    "java"
+   ],
+   "weight_delta": {
+    "scalability": 0.1,
+    "performance": 0.05
+   }
+  },
+  "ml": {
+   "title": "ML·데이터·RAG·분석",
+   "candidates": [
+    "python"
+   ],
+   "rule": "모델·데이터 파이프라인은 Python 고정, 서빙 경로가 지연에 민감하면 Rust/Go 게이트웨이 분리.",
+   "weight_delta": {}
+  },
+  "edge": {
+   "title": "엣지·임베디드·OT 게이트웨이",
+   "candidates": [
+    "rust",
+    "cpp",
+    "go"
+   ],
+   "weight_delta": {
+    "performance": 0.1,
+    "airgap": 0.1,
+    "talent_kr": -0.1
+   }
+  },
+  "mobile": {
+   "title": "모바일 앱",
+   "candidates": [
+    "dart",
+    "typescript",
+    "swift",
+    "kotlin"
+   ],
+   "rule": "SKILL.md §1.10 결정 순서를 따른다.",
+   "weight_delta": {}
+  }
+ },
+ "domain_hints": {
+  "finance": {
+   "mode": "hybrid",
+   "alt_modes": [
+    "closed"
+   ],
+   "focus": [
+    "security"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "core",
+    "ml"
+   ],
+   "note": "전자금융감독규정(2025-02 개정) 위험기반 망분리 — 고객 채널은 인터넷, 원장·CDE 는 내부망. 코어뱅킹 incumbent 는 Java"
+  },
+  "healthcare": {
+   "mode": "hybrid",
+   "alt_modes": [
+    "closed"
+   ],
+   "focus": [
+    "security"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "ml"
+   ],
+   "note": "EMR·의료정보는 병원 내부망, 환자 앱은 인터넷"
+  },
+  "govtech": {
+   "mode": "closed",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "security"
+   ],
+   "roles": [
+    "web",
+    "api"
+   ],
+   "note": "국가망보안체계(N2SF) C/S/O 등급 — C(기밀)·S(민감)은 업무망(폐쇄), O(공개)는 인터넷·클라우드(CSAP). 전자정부 표준프레임워크(Java) 요구 여부 확인"
+  },
+  "commerce": {
+   "mode": "internet",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "scalability"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "worker"
+   ],
+   "note": "트래픽 급증·결제(PCI-DSS) 구간만 분리"
+  },
+  "logistics": {
+   "mode": "hybrid",
+   "alt_modes": [
+    "internet"
+   ],
+   "focus": [
+    "scalability",
+    "performance"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "core",
+    "worker"
+   ],
+   "note": "현장 단말·창고 시스템은 내부망, 고객 추적은 인터넷"
+  },
+  "manufacturing": {
+   "mode": "closed",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "performance",
+    "security"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "edge",
+    "worker"
+   ],
+   "note": "OT/공장망 폐쇄(퍼듀 모델), IT-OT 경계 DMZ 로 하이브리드"
+  },
+  "energy-utilities": {
+   "mode": "closed",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "security",
+    "performance"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "edge",
+    "core"
+   ],
+   "note": "국가기반시설 제어망 폐쇄, 수요관리·고객 서비스는 인터넷"
+  },
+  "edtech": {
+   "mode": "internet",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "scalability"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "ml"
+   ],
+   "note": "학교 내부망 설치형 요구 시 하이브리드"
+  },
+  "media-gaming": {
+   "mode": "internet",
+   "alt_modes": [],
+   "focus": [
+    "performance",
+    "scalability"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "core",
+    "worker"
+   ],
+   "note": "실시간·스트리밍 코어는 Go/Rust/C++"
+  },
+  "ict-saas": {
+   "mode": "internet",
+   "alt_modes": [
+    "hybrid"
+   ],
+   "focus": [
+    "vibe",
+    "scalability"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "worker"
+   ],
+   "note": "설치형(on-prem) 에디션 제공 시 하이브리드 — 단일 바이너리 언어가 유리"
+  },
+  "agriculture": {
+   "mode": "hybrid",
+   "alt_modes": [
+    "internet"
+   ],
+   "focus": [
+    "scalability"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "edge"
+   ],
+   "note": "농장 현장 게이트웨이는 간헐 연결"
+  },
+  "construction": {
+   "mode": "hybrid",
+   "alt_modes": [
+    "internet"
+   ],
+   "focus": [
+    "performance"
+   ],
+   "roles": [
+    "web",
+    "api",
+    "worker"
+   ],
+   "note": "BIM 대용량 처리, 현장 오프라인"
+  },
+  "hospitality": {
+   "mode": "internet",
+   "alt_modes": [],
+   "focus": [
+    "vibe"
+   ],
+   "roles": [
+    "web",
+    "api"
+   ],
+   "note": "O2O 예약·주문 — 빠른 출시"
+  }
+ }
+}

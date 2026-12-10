@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>writing-analysis-reports — wise-Skills</title><meta name="description" content="첨부 이미지·md·사이트의 패키지/개념마다 정의·소스 저장소·설치·사용·동작·성능·활용·확장을 조사하고, 저장소·논문 실존 검증과 참조 구현 실행을 거친 40쪽+ docx/pdf 보고서를 만든다. 스크립트 품질 게이트로 어느 에이전트에서나 같은 깊이."><style>
+:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#5d6470;--line:#e3e5e8;--card:#ffffff;--accent:#1f4e8c;--accent-weak:#e8eef8;--code:#f3f4f6;--chip:#eef0f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f37;--card:#181b21;--accent:#7fb0ff;--accent-weak:#1c2a40;--code:#1f232a;--chip:#232831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+header h1{margin:0 0 4px;font-size:28px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg)}
+input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin:12px 0 4px}
+section{margin-top:36px}
+section h2{font-size:20px;margin:0 0 2px}
+section .lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent)}
+.card .t{font-weight:600;margin:2px 0 6px}
+.card .s{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:var(--accent-weak);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+ul{margin:6px 0 6px 20px;padding:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}header h1{font-size:23px}}
+footer{margin-top:48px;color:var(--muted);font-size:12.5px}
+</style></head>
+<body><div class="wrap"><div class="crumb"><a href="index.html">스킬 안내서</a> › <a href="index.html#reports">조사 보고서·PRD</a></div>
+<header><h1><code style="font-size:.8em">writing-analysis-reports</code></h1><p>첨부 자료 상세 분석 보고서 <span class="badge">Research reports &amp; PRDs</span><span class="badge">이전: wvs-report deep</span></p></header>
+<div class="box">첨부 이미지·md·사이트의 패키지/개념마다 정의·소스 저장소·설치·사용·동작·성능·활용·확장을 조사하고, 저장소·논문 실존 검증과 참조 구현 실행을 거친 40쪽+ docx/pdf 보고서를 만든다. 스크립트 품질 게이트로 어느 에이전트에서나 같은 깊이.</div>
+<div class="two"><div class="box"><b>이럴 때</b><ul><li>첨부 이미지 상세 분석 보고서</li><li>이 도식의 기술들을 조사해 보고서로</li></ul></div><div class="box"><b>입력·옵션</b><ul><li>이미지 · md 등 파일 · 사이트 URL (하나 이상)</li><li>--title · --axes · --experiment · --out-dir</li></ul></div></div>
+<div class="box"><b>산출물</b> <span class="badge">기본 위치: 작업 디렉토리</span><ul><li>&lt;제목&gt;.docx/.pdf</li><li>&lt;제목&gt;_assets/ (조사 원문·실측·재빌드 코드)</li></ul></div>
+<div class="box"><b>사용 예</b><pre><code>/writing-analysis-reports --title &quot;OCR+PDF Extractors&quot;
+/writing-analysis-reports notes.md https://example.com/tools --out-dir ./reports</code></pre>
+<b>이 스킬만 설치</b><pre><code>npx skills add WisemanLim/wise-Skills --skill writing-analysis-reports
+curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash -s -- --skills writing-analysis-reports</code></pre></div>
+<div class="box"><b>기본 제공·오픈소스 대안</b><table><tr><th>제공</th><th>기능·스킬</th><th>판단</th></tr><tr><td>Claude · Gemini · ChatGPT</td><td>Research / Deep Research</td><td>요약 보고서면 대체. 저장소·arXiv 검증·참조 구현·품질 게이트·docx 양식은 이 스킬</td></tr></table></div>
+<div class="box"><b>에이전트가 보는 설명(description)</b><p style="font-size:13.5px;color:var(--muted)">첨부 이미지(인포그래픽·개념 도식)·파일(md 등)·사이트 URL 을 받아 패키지/개념마다 정의·소스 저장소·설치·사용법·동작 방식·성능·활용·확장 방안을 조사하고, 저장소·논문 실존 검증과 참조 구현 실행을 거친 40쪽+ 상세 분석 보고서(docx/pdf)를 만든다 — 스크립트 품질 게이트로 어느 에이전트에서나 같은 깊이. Use for &#x27;첨부 이미지 상세 분석 보고서&#x27;, &#x27;이 도식의 기술들을 조사해 보고서로&#x27;, &#x27;deep research report from this infographic&#x27;.</p>
+<p>절차 원문: <a href="../../skills/writing-analysis-reports/SKILL.md"><code>skills/writing-analysis-reports/SKILL.md</code></a></p></div>
+<p style="font-size:13.5px">같은 분류: <a href="summarizing-oss-repos.html">summarizing-oss-repos</a> · <a href="writing-prd-documents.html">writing-prd-documents</a></p>
+<footer>wise-Skills 2.0.0 · 이 문서는 <code>docs/catalog.json</code> 에서 <code>scripts/build_docs.py</code> 로 생성된다.</footer></div></body></html>

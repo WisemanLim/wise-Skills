@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.sh text eol=lf
+bin/wise text eol=lf
+skills/*/scripts/wise text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.plist text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.pptx binary

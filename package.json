@@ -1,0 +1,46 @@
+{
+  "name": "wise-skills",
+  "version": "2.0.0",
+  "description": "wise-Skills — 30 task-named agent skills + `wise` CLI: repository analysis & review, research reports / PRD (docx·pdf·pptx), video·audio analysis, JD-tailored job applications, workspace token usage report, session backup, development lifecycle (PRD → stack → scaffold → implement → test → review), file & deploy utilities",
+  "type": "module",
+  "bin": {
+    "wise-skills": "bin/wise-skills.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "agents/",
+    "hooks/",
+    "scripts/",
+    "install.sh",
+    "VERSION",
+    "README.md",
+    "README.en.md",
+    ".claude-plugin/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "bash tests/run.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WisemanLim/wise-Skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "prd",
+    "report",
+    "resume",
+    "rsync",
+    "skills",
+    "token-usage",
+    "video-analysis"
+  ],
+  "author": "Wiseman Lim"
+}

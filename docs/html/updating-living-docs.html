@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>updating-living-docs — wise-Skills</title><meta name="description" content="요구사항 변경을 받아 PRD·README·시험 문서·설계 문서 전체를 일관되게 갱신하고 변경 이력을 남긴다."><style>
+:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#5d6470;--line:#e3e5e8;--card:#ffffff;--accent:#1f4e8c;--accent-weak:#e8eef8;--code:#f3f4f6;--chip:#eef0f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f37;--card:#181b21;--accent:#7fb0ff;--accent-weak:#1c2a40;--code:#1f232a;--chip:#232831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+header h1{margin:0 0 4px;font-size:28px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg)}
+input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin:12px 0 4px}
+section{margin-top:36px}
+section h2{font-size:20px;margin:0 0 2px}
+section .lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent)}
+.card .t{font-weight:600;margin:2px 0 6px}
+.card .s{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:var(--accent-weak);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+ul{margin:6px 0 6px 20px;padding:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}header h1{font-size:23px}}
+footer{margin-top:48px;color:var(--muted);font-size:12.5px}
+</style></head>
+<body><div class="wrap"><div class="crumb"><a href="index.html">스킬 안내서</a> › <a href="index.html#dev">개발 라이프사이클</a></div>
+<header><h1><code style="font-size:.8em">updating-living-docs</code></h1><p>요구 변경 → 문서 현행화 <span class="badge">Development lifecycle</span><span class="badge">이전: wds-living-doc</span></p></header>
+<div class="box">요구사항 변경을 받아 PRD·README·시험 문서·설계 문서 전체를 일관되게 갱신하고 변경 이력을 남긴다.</div>
+<div class="two"><div class="box"><b>이럴 때</b><ul><li>요구사항 바뀌었어, 문서 전부 갱신</li><li>req update</li></ul></div><div class="box"><b>입력·옵션</b><ul><li>변경 요청</li></ul></div></div>
+<div class="box"><b>산출물</b> <span class="badge">기본 위치: 작업 디렉토리</span><ul><li>갱신된 PRD.md · README · test 문서</li></ul></div>
+<div class="box"><b>사용 예</b><pre><code>/updating-living-docs &quot;결제 수단에 카카오페이 추가&quot;</code></pre>
+<b>이 스킬만 설치</b><pre><code>npx skills add WisemanLim/wise-Skills --skill updating-living-docs
+curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash -s -- --skills updating-living-docs</code></pre></div>
+<div class="box"><b>기본 제공·오픈소스 대안</b><table><tr><th>제공</th><th>기능·스킬</th><th>판단</th></tr><tr><td>Claude Code</td><td>claude-md-management(부분) · doc-coauthoring</td><td></td></tr></table></div>
+<div class="box"><b>에이전트가 보는 설명(description)</b><p style="font-size:13.5px;color:var(--muted)">개발 중 새 요구사항·변경을 감지해 PRD·README(한/영)·COMPLIANCE·AGENTS 등 소스가 아닌 문서 전체를 현행화한다(구 req-update 포함). prd → recommend → scaffold → implement 어느 단계에서든 기능·비기능 요구가 추가되면 사용. 소스코드는 수정하지 않는다. &quot;요구사항 추가&quot;, &quot;기능 추가&quot;, &quot;변경사항 반영&quot;, &quot;문서 업데이트&quot;, &quot;PRD 업데이트&quot;, &quot;req-update&quot;, &quot;living documentation&quot; 요청 시 사용.</p>
+<p>절차 원문: <a href="../../skills/updating-living-docs/SKILL.md"><code>skills/updating-living-docs/SKILL.md</code></a></p></div>
+<p style="font-size:13.5px">같은 분류: <a href="drafting-dev-prd.html">drafting-dev-prd</a> · <a href="recommending-tech-stack.html">recommending-tech-stack</a> · <a href="scaffolding-services.html">scaffolding-services</a> · <a href="implementing-prd-epics.html">implementing-prd-epics</a> · <a href="testing-implementation.html">testing-implementation</a> · <a href="reviewing-implementation.html">reviewing-implementation</a> · <a href="reverse-engineering-prd.html">reverse-engineering-prd</a> · <a href="designing-ui-ux.html">designing-ui-ux</a> · <a href="standardizing-agent-setup.html">standardizing-agent-setup</a></p>
+<footer>wise-Skills 2.0.0 · 이 문서는 <code>docs/catalog.json</code> 에서 <code>scripts/build_docs.py</code> 로 생성된다.</footer></div></body></html>

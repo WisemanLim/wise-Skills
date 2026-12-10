@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# wise — wise-Skills 터미널 진입점. 작업별 스킬(<skills>/<skill>/scripts/*.sh)을 찾아 실행한다.
+# 같은 파일이 유틸리티 스킬마다 scripts/wise 로 들어 있다(어느 것을 링크해도 동작). 원본: bin/wise
+# Usage: wise <task> [args...]   ·   wise help [task]
+set -euo pipefail
+
+SELF="$0"
+while [ -L "$SELF" ]; do                      # ~/.local/bin/wise 같은 심볼릭 링크 해석
+  t="$(readlink "$SELF")"; case "$t" in /*) SELF="$t" ;; *) SELF="$(dirname "$SELF")/$t" ;; esac
+done
+HERE="$(cd "$(dirname "$SELF")" && pwd)"
+# 설치본: <skills>/<skill>/scripts/wise → <skills> · 저장소: <repo>/bin/wise → <repo>/skills
+if [ -d "$HERE/../skills" ]; then ROOT="$(cd "$HERE/../skills" && pwd)"; else ROOT="$(cd "$HERE/../.." && pwd)"; fi
+VERSION="2.0.0"
+
+die() { printf 'wise: %s\n' "$*" >&2; exit 1; }
+
+# task → skill/script
+where() {
+  case "$1" in
+    pdf-md)         echo "converting-to-pdf/scripts/convert2pdf.sh" ;;
+    pdf-office)     echo "converting-to-pdf/scripts/docx2pdf.sh" ;;
+    sync)           echo "syncing-folders/scripts/wsync.sh" ;;
+    shorten)        echo "shortening-filenames/scripts/shorten-names.sh" ;;
+    archive)        echo "archiving-files/scripts/archive-tgz.sh" ;;
+    clean)          echo "cleaning-os-junk/scripts/cleanup-meta.sh" ;;
+    bookmarks)      echo "deduplicating-bookmarks/scripts/chrome-bookmarks-dedup.sh" ;;
+    deploy-ios)     echo "deploying-mobile-apps/scripts/deploy-ios-testflight.sh" ;;
+    deploy-android) echo "deploying-mobile-apps/scripts/deploy-android-play.sh" ;;
+    dist)           echo "bootstrapping-service-deploy/scripts/dist-ss-tui.sh" ;;
+    dist-classic)   echo "bootstrapping-service-deploy/scripts/dist-standard-service.sh" ;;
+    *) return 1 ;;
+  esac
+}
+path_of() { local r; r="$(where "$1")" || die "unknown task: $1"; printf '%s/%s' "$ROOT" "$r"; }
+run() {
+  local s k; s="$(path_of "$1")"; shift; k="${s#"$ROOT"/}"; k="${k%%/*}"
+  [ -f "$s" ] || die "skill not installed: $k — install it: npx skills add WisemanLim/wise-Skills --skill $k"
+  exec bash "$s" "$@"
+}
+
+usage() {
+  cat <<'EOF'
+wise — wise-Skills 터미널 도구 / terminal entry point          (각 작업 = 하나의 스킬)
+
+Usage: wise <task> [args...]        wise help <task>
+
+  pdf <file.md|.docx|.pptx> [-C]      converting-to-pdf       Markdown(+Mermaid)·docx·pptx → PDF
+  sync [opts] SRC... DST [rsync opts] syncing-folders         rsync 증분 동기화 + 삭제분 DST/.recycle
+  shorten [--dry-run] [root] [sub]    shortening-filenames    255바이트 넘는 파일명(기본 *.webloc) 단축
+  archive [opts] <paths...>           archiving-files         tar.gz 압축(제외 규칙·분할·dry-run)
+  clean [opts] [dir]                  cleaning-os-junk        .DS_Store·__pycache__ 등 정리
+  bookmarks -i <Bookmarks> [opts]     deduplicating-bookmarks Chrome 북마크 중복 제거
+  deploy ios|android <project>        deploying-mobile-apps   TestFlight · Google Play 업로드
+  dist [opts] | dist --classic        bootstrapping-service-deploy  표준 서비스 배포 부트스트랩
+  doctor · list · version
+EOF
+}
+
+doctor() {
+  local c ok
+  printf 'wise %s doctor (%s) — skills: %s\n' "$VERSION" "$(uname -s)" "$ROOT"
+  for c in pandoc xelatex mmdc soffice gtar rsync python3 gh git docker fastlane xcodebuild yt-dlp ffmpeg; do
+    ok="-- missing"
+    if command -v "$c" >/dev/null 2>&1; then ok="ok"
+    elif [ "$c" = soffice ] && [ -x /Applications/LibreOffice.app/Contents/MacOS/soffice ]; then ok="ok (app bundle)"
+    elif [ "$c" = xelatex ] && [ -x /Library/TeX/texbin/xelatex ]; then ok="ok (/Library/TeX/texbin)"; fi
+    printf '  %-10s %s\n' "$c" "$ok"
+  done
+}
+
+task="${1:-help}"; [ $# -gt 0 ] && shift
+case "$task" in
+  pdf)
+    [ $# -ge 1 ] || die "usage: wise pdf <file.md|file.docx|file.pptx> [-C]"
+    normalized=()
+    for a in "$@"; do
+      case "$a" in --input=*) normalized+=(-I "${a#*=}") ;; --input) normalized+=(-I) ;; *) normalized+=("$a") ;; esac
+    done
+    set -- "${normalized[@]}"
+    in=""; for a in "$@"; do case "$a" in -*) ;; *) in="$a"; break ;; esac; done
+    case "${in##*.}" in
+      md|markdown) has_i=false; for a in "$@"; do case "$a" in -I|--input|--input=*) has_i=true ;; esac; done
+                   if $has_i; then run pdf-md "$@"; else args=(); for a in "$@"; do [ "$a" = "$in" ] && args+=(-I "$a") || args+=("$a"); done; run pdf-md "${args[@]}"; fi ;;
+      docx|pptx|doc|ppt|odt|odp|xlsx) run pdf-office "$@" ;;
+      *) die "unsupported input: $in (md · docx · pptx)" ;;
+    esac ;;
+  sync|wsync) export WISE_PROG="wise sync"; [ "${1:-}" = -h ] && set -- --help; run sync "$@" ;;
+  shorten|shorten-names) run shorten "$@" ;;
+  archive|tgz) run archive "$@" ;;
+  clean|cleanup) run clean "$@" ;;
+  bookmarks|dedup) run bookmarks "$@" ;;
+  deploy)
+    target="${1:-}"; [ $# -gt 0 ] && shift
+    case "$target" in ios) run deploy-ios "$@" ;; android) run deploy-android "$@" ;; *) die "usage: wise deploy ios|android <project> [opts]" ;; esac ;;
+  dist)
+    if [ "${1:-}" = "--classic" ]; then shift; run dist-classic "$@"; fi
+    run dist "$@" ;;
+  doctor) doctor ;;
+  list)
+    for t in pdf-md pdf-office sync shorten archive clean bookmarks deploy-ios deploy-android dist dist-classic; do
+      s="$(path_of "$t")"; printf '  %-15s %-60s %s\n' "$t" "${s#"$ROOT"/}" "$([ -f "$s" ] && echo ok || echo '(not installed)')"
+    done ;;
+  version|-v|--version) echo "$VERSION" ;;
+  help|-h|--help)
+    if [ $# -ge 1 ]; then
+      case "$1" in
+        pdf) bash "$(path_of pdf-md)" -h || true; echo; sed -n '2,4p' "$(path_of pdf-office)" ;;
+        deploy) sed -n '1,20p' "$(path_of deploy-ios)"; sed -n '1,20p' "$(path_of deploy-android)" ;;
+        sync) WISE_PROG="wise sync" bash "$(path_of sync)" --help ;;
+        *) bash "$(path_of "$1")" -h || true ;;
+      esac
+    else usage; fi ;;
+  *) usage; die "unknown task: $task" ;;
+esac

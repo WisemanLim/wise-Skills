@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tailoring-job-applications — wise-Skills</title><meta name="description" content="기본 이력서·경력기술서와 채용 공고(JD)를 분석해 7개 규칙(실무 투입형 첫 문장·키워드 3개·공백 비노출·숫자 없는 문장 → 지표 제안·직무 확장·질문 유도 한 줄 요약·10초 탈락 점검)을 적용한 이력서·자기소개서·경력기술서를 만든다."><style>
+:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#5d6470;--line:#e3e5e8;--card:#ffffff;--accent:#1f4e8c;--accent-weak:#e8eef8;--code:#f3f4f6;--chip:#eef0f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f37;--card:#181b21;--accent:#7fb0ff;--accent-weak:#1c2a40;--code:#1f232a;--chip:#232831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+header h1{margin:0 0 4px;font-size:28px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg)}
+input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin:12px 0 4px}
+section{margin-top:36px}
+section h2{font-size:20px;margin:0 0 2px}
+section .lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent)}
+.card .t{font-weight:600;margin:2px 0 6px}
+.card .s{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:var(--accent-weak);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+ul{margin:6px 0 6px 20px;padding:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}header h1{font-size:23px}}
+footer{margin-top:48px;color:var(--muted);font-size:12.5px}
+</style></head>
+<body><div class="wrap"><div class="crumb"><a href="index.html">스킬 안내서</a> › <a href="index.html#content">콘텐츠·문서 작성</a></div>
+<header><h1><code style="font-size:.8em">tailoring-job-applications</code></h1><p>공고 맞춤 지원 서류 <span class="badge">Media &amp; personal documents</span><span class="badge">이전: (신규)</span></p></header>
+<div class="box">기본 이력서·경력기술서와 채용 공고(JD)를 분석해 7개 규칙(실무 투입형 첫 문장·키워드 3개·공백 비노출·숫자 없는 문장 → 지표 제안·직무 확장·질문 유도 한 줄 요약·10초 탈락 점검)을 적용한 이력서·자기소개서·경력기술서를 만든다.</div>
+<div class="two"><div class="box"><b>이럴 때</b><ul><li>이 공고에 맞춰 이력서 다시 써줘</li><li>자기소개서·경력기술서 작성</li></ul></div><div class="box"><b>입력·옵션</b><ul><li>기본 서류(docx·pdf·md·텍스트)</li><li>공고 URL·텍스트·이미지</li><li>--role · --from · --out-dir</li></ul></div></div>
+<div class="box"><b>산출물</b> <span class="badge">기본 위치: 작업 디렉토리</span><ul><li>이력서·자기소개서·경력기술서 .docx/.pdf</li><li>지원요약 .pptx/.pdf</li><li>검토리포트 .md</li></ul></div>
+<div class="box"><b>사용 예</b><pre><code>/tailoring-job-applications ./resume.docx https://careers.example.com/jobs/123 --role &quot;백엔드 엔지니어&quot;</code></pre>
+<b>이 스킬만 설치</b><pre><code>npx skills add WisemanLim/wise-Skills --skill tailoring-job-applications
+curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash -s -- --skills tailoring-job-applications</code></pre></div>
+<div class="box"><b>기본 제공·오픈소스 대안</b><table><tr><th>제공</th><th>기능·스킬</th><th>판단</th></tr><tr><td>오픈소스</td><td>varunr89/resume-tailoring-skill · reactive-resume resume-tailor · resumasher</td><td>영문 ATS 이력서 하나면 대체. 한국어 3종 동시·7개 규칙·docx/pptx/pdf 는 이 스킬</td></tr><tr><td>Claude Code</td><td>docx · pptx · pdf 스킬</td><td>문서 형식만</td></tr></table></div>
+<div class="box"><b>에이전트가 보는 설명(description)</b><p style="font-size:13.5px;color:var(--muted)">채용 공고(JD) 맞춤 지원 서류 생성 — 기본 이력서·경력기술서·자기소개서(docx/pdf/md/hwp→pdf/텍스트)와 공고(URL·텍스트·이미지·PDF)를 분석해, 공고 핵심 키워드 3개를 문장 흐름에 녹이고, 바로 실무 투입형 첫 문장·면접 질문을 부르는 한 줄 요약·숫자 없는 문장 → 현실적 성과 지표 제안·경력 공백 비노출 재구성·직무 전환을 &#x27;확장&#x27;으로 연결·채용 담당자 10초 탈락 사유 점검까지 반영한 이력서·자기소개서·경력기술서를 docx·pdf, 지원 요약 발표자료를 pptx·pdf 로 만든다. 기본 출력은 작업 디렉토리. Use for &#x27;이력서&#x27;, &#x27;자기소개서&#x27;, &#x27;경력기술서&#x27;, &#x27;공고 맞춤&#x27;, &#x27;resume tailoring&#x27;, &#x27;cover letter&#x27;, &#x27;JD&#x27;.</p>
+<p>절차 원문: <a href="../../skills/tailoring-job-applications/SKILL.md"><code>skills/tailoring-job-applications/SKILL.md</code></a></p></div>
+<p style="font-size:13.5px">같은 분류: <a href="analyzing-media.html">analyzing-media</a></p>
+<footer>wise-Skills 2.0.0 · 이 문서는 <code>docs/catalog.json</code> 에서 <code>scripts/build_docs.py</code> 로 생성된다.</footer></div></body></html>

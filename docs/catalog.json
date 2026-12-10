@@ -1,0 +1,979 @@
+{
+ "categories": [
+  {
+   "id": "review",
+   "title": "저장소 분석·리뷰",
+   "en": "Repository analysis & review",
+   "desc": "코드베이스를 읽고 사람이 읽는 분석·검토·해설 문서를 만든다. 결과는 작업 디렉토리의 .review/."
+  },
+  {
+   "id": "reports",
+   "title": "조사 보고서·PRD",
+   "en": "Research reports & PRDs",
+   "desc": "첨부 이미지·문서·링크를 조사해 검증된 docx/pdf 보고서와 PRD·화면설계서를 만든다."
+  },
+  {
+   "id": "content",
+   "title": "콘텐츠·문서 작성",
+   "en": "Media & personal documents",
+   "desc": "영상·음원 분석 보고서, 공고 맞춤 지원 서류처럼 입력 자료를 정리해 새 문서를 만든다."
+  },
+  {
+   "id": "usage",
+   "title": "세션·사용량",
+   "en": "Sessions & usage",
+   "desc": "에이전트 세션 기록을 보존하고 토큰 사용량을 작업 단위로 집계한다."
+  },
+  {
+   "id": "dev",
+   "title": "개발 라이프사이클",
+   "en": "Development lifecycle",
+   "desc": "PRD → 스택 추천 → 골격 생성 → 구현 → 시험 → 리뷰 → 문서 현행화. 전체 흐름은 서브에이전트 dev-architect 가 맡을 수 있다."
+  },
+  {
+   "id": "utils",
+   "title": "파일·배포 유틸리티",
+   "en": "File & deploy utilities",
+   "desc": "터미널에서는 wise <작업> 으로도 실행하는 결정적 스크립트 스킬."
+  }
+ ],
+ "skills": [
+  {
+   "name": "analyzing-repositories",
+   "cat": "review",
+   "title": "저장소 구조 분석",
+   "old": "wvs-review --level 1",
+   "summary": "저장소의 목적·디렉토리 구조·기술 스택·아키텍처·테스트·보안·문서·성숙도를 8단계로 분석해 REVIEW.md 를 쓴다. 여러 저장소를 비교할 수 있다.",
+   "when": [
+    "이 저장소 구조 분석해줘",
+    "두 프로젝트 비교해줘",
+    "analyze this repo"
+   ],
+   "inputs": [
+    "대상 경로(여러 개, 기본: 작업 디렉토리)",
+    "-O(종합 비교) · --pdf · --out-dir"
+   ],
+   "outputs": [
+    ".review/REVIEW.md (+ PDF)"
+   ],
+   "examples": [
+    "/analyzing-repositories",
+    "/analyzing-repositories ./a ./b -O --pdf"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code · Codex · Gemini CLI",
+     "what": "/init",
+     "note": "에이전트용 컨텍스트 파일(CLAUDE.md·AGENTS.md·GEMINI.md) 생성 — 사람이 읽는 분석 보고서가 필요하면 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "auditing-commercial-readiness",
+   "cat": "review",
+   "title": "상용화·라이선스 심층 검토",
+   "old": "wvs-review --only commercial",
+   "summary": "의존성까지 포함한 라이선스 감사(AGPL·BUSL·GPL 전파), 보안, 커뮤니티 건강도, 상용 아키텍처, ISO 5230(OpenChain) 준수를 검토하고 5단계 상용화 위험 등급을 매긴다.",
+   "when": [
+    "이 오픈소스 상용 제품에 써도 돼?",
+    "라이선스 감사",
+    "license audit"
+   ],
+   "inputs": [
+    "대상 경로(여러 개)",
+    "-O · --pdf · --out-dir"
+   ],
+   "outputs": [
+    ".review/REVIEW-InDepth.md"
+   ],
+   "examples": [
+    "/auditing-commercial-readiness ./vendor/lib"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "/security-review · security-guidance 플러그인",
+     "note": "취약점 검토는 대체 가능. 라이선스 전파·ISO 5230·상용화 등급은 이 스킬"
+    },
+    {
+     "by": "Gemini CLI",
+     "what": "security 확장 /security:analyze",
+     "note": "보안 항목만"
+    },
+    {
+     "by": "Cursor",
+     "what": "Bugbot 보안 규칙",
+     "note": "PR 단위 보안만"
+    }
+   ]
+  },
+  {
+   "name": "writing-onboarding-guides",
+   "cat": "review",
+   "title": "온보딩·구현 가이드",
+   "old": "wvs-review --only guide",
+   "summary": "저장소를 처음 맡는 주니어 개발자용 온보딩 가이드와 기능 추가·확장 방법을 담은 구현 가이드를 한·영 병기로 쓴다.",
+   "when": [
+    "주니어용 가이드 만들어줘",
+    "인수인계 문서",
+    "onboarding guide"
+   ],
+   "inputs": [
+    "대상 경로",
+    "--pdf · --out-dir"
+   ],
+   "outputs": [
+    ".review/GUIDE4Junior.md",
+    ".review/GUIDE4ImpMethod.md"
+   ],
+   "examples": [
+    "/writing-onboarding-guides ./proj --pdf"
+   ],
+   "alternatives": [
+    {
+     "by": "모든 에이전트",
+     "what": "/init 류 컨텍스트 파일",
+     "note": "에이전트용 요약 — 사람용 한·영 온보딩 문서는 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "explaining-code-by-level",
+   "cat": "review",
+   "title": "독자 수준별 코드 해설",
+   "old": "wvs-review --only code --reader N",
+   "summary": "코드 전체를 읽는 사람 수준(R0 비전공자 ~ R4 아키텍트)에 맞춰 디렉토리·파일·블록·라인 단위로 해설하는 교육·인수인계 문서를 만든다.",
+   "when": [
+    "비전공자도 이해하게 코드 설명",
+    "라인 단위로 해설",
+    "explain this codebase"
+   ],
+   "inputs": [
+    "대상 경로",
+    "--reader 0-4 · --include · --exclude · --entry-only · --max-files"
+   ],
+   "outputs": [
+    ".review/CODE-REVIEW-LvN/ (INDEX · 디렉토리 요약 · 파일별 해설)"
+   ],
+   "examples": [
+    "/explaining-code-by-level ./src --reader 0",
+    "/explaining-code-by-level ./app --reader 3 --entry-only"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "/code-review · pr-review-toolkit",
+     "note": "변경분 결함 탐지 — PR 게이트에는 공식 기능"
+    },
+    {
+     "by": "Codex · Copilot CLI · Cursor",
+     "what": "/review · Bugbot",
+     "note": "변경분 리뷰"
+    }
+   ]
+  },
+  {
+   "name": "triaging-starred-repos",
+   "cat": "review",
+   "title": "스타 목록 일괄 분석",
+   "old": "wvs-review --stars",
+   "summary": "GitHub 스타 목록(pub-star-classifier MD) 전체를 카테고리·랭크 버킷으로 나눠 저장소마다 구조·상용화·가이드 문서를 일괄 생성한다. 이전 목록과 비교해 신규분만 증분 처리.",
+   "when": [
+    "내 스타 저장소 전부 분석",
+    "새로 스타한 것만 분석"
+   ],
+   "inputs": [
+    "스타 목록 MD",
+    "--previous · --level 1-3 · --depth mass|deep|hybrid · --workers"
+   ],
+   "outputs": [
+    ".review/<카테고리>/<랭크>/<slug>_REVIEW*.md + 종합 요약"
+   ],
+   "examples": [
+    "/triaging-starred-repos stars-new.md --previous stars-old.md --depth hybrid"
+   ],
+   "alternatives": [
+    {
+     "by": "—",
+     "what": "공식 대응 없음",
+     "note": "수백~수천 저장소 일괄·증분 분석"
+    }
+   ]
+  },
+  {
+   "name": "summarizing-oss-repos",
+   "cat": "reports",
+   "title": "오픈소스 도구 clone·요약 보고서",
+   "old": "wvs-report repos",
+   "summary": "도구 목록 인포그래픽(이미지·링크)에서 도구마다 GitHub 저장소를 찾아 분류별로 clone 하고, ★·SPDX·릴리스 실측과 디렉토리 구조·사용법·활용 분야를 정리한 Summary-Repos.docx/.pdf 를 만든다.",
+   "when": [
+    "이 인포그래픽의 오픈소스 clone 하고 요약",
+    "Summary-Repos"
+   ],
+   "inputs": [
+    "인포그래픽 이미지·링크",
+    "--project · --categories · --out-dir"
+   ],
+   "outputs": [
+    "<Project>/NN-분류/도구/ (clone)",
+    "<Project>/Summary-Repos.docx/.pdf"
+   ],
+   "examples": [
+    "/summarizing-oss-repos (이미지 첨부)",
+    "/summarizing-oss-repos --categories \"Model & Data Security\""
+   ],
+   "alternatives": [
+    {
+     "by": "Claude · Gemini · ChatGPT",
+     "what": "Research / Deep Research",
+     "note": "조사 요약만이면 대체. clone·트리·GitHub 실측·docx 양식은 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "writing-analysis-reports",
+   "cat": "reports",
+   "title": "첨부 자료 상세 분석 보고서",
+   "old": "wvs-report deep",
+   "summary": "첨부 이미지·md·사이트의 패키지/개념마다 정의·소스 저장소·설치·사용·동작·성능·활용·확장을 조사하고, 저장소·논문 실존 검증과 참조 구현 실행을 거친 40쪽+ docx/pdf 보고서를 만든다. 스크립트 품질 게이트로 어느 에이전트에서나 같은 깊이.",
+   "when": [
+    "첨부 이미지 상세 분석 보고서",
+    "이 도식의 기술들을 조사해 보고서로"
+   ],
+   "inputs": [
+    "이미지 · md 등 파일 · 사이트 URL (하나 이상)",
+    "--title · --axes · --experiment · --out-dir"
+   ],
+   "outputs": [
+    "<제목>.docx/.pdf",
+    "<제목>_assets/ (조사 원문·실측·재빌드 코드)"
+   ],
+   "examples": [
+    "/writing-analysis-reports --title \"OCR+PDF Extractors\"",
+    "/writing-analysis-reports notes.md https://example.com/tools --out-dir ./reports"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude · Gemini · ChatGPT",
+     "what": "Research / Deep Research",
+     "note": "요약 보고서면 대체. 저장소·arXiv 검증·참조 구현·품질 게이트·docx 양식은 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "writing-prd-documents",
+   "cat": "reports",
+   "title": "PRD 문서 + 화면설계서",
+   "old": "wvs-report prd",
+   "summary": "분석 보고서·요구사항 md·UI 시안·참고 사이트/GitHub·요청문을 함께 받아 요구 항목(RQ)을 FR·NFR 로 100% 추적하는 PRD(docx/pdf)와 화면설계서(pptx/pdf)를 만든다. 마이크로 에이전트 분해·유사 시스템·패키징/릴리스 포함.",
+   "when": [
+    "보고서 기반으로 PRD 작성",
+    "요구사항 문서로 PRD와 화면설계서"
+   ],
+   "inputs": [
+    "보고서 · 요구사항 md · 이미지 · URL · 요청문 (섞어서)",
+    "--links · --name · --github-user · --ui-pptx · --out-dir"
+   ],
+   "outputs": [
+    "<Brand>_<Phrase>_PRD.docx/.pdf",
+    "<Brand>_UI_Design.pptx/.pdf"
+   ],
+   "examples": [
+    "/writing-prd-documents docs/requirements.md ui-mock.png https://github.com/langgenius/dify"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "doc-coauthoring · docx/pptx 스킬",
+     "note": "일반 PRD 초안이면 대체. RQ↔FR·FR↔화면 100% 추적 게이트·화면설계서는 이 스킬"
+    },
+    {
+     "by": "Antigravity",
+     "what": "/grill-me · /plan",
+     "note": "요구 인터뷰"
+    }
+   ]
+  },
+  {
+   "name": "analyzing-media",
+   "cat": "content",
+   "title": "영상·음원 분석 보고서",
+   "old": "(신규)",
+   "summary": "YouTube 등 영상(시리즈 여러 편)·로컬 영상/음원을 자막 또는 whisper 로 전사하고 장면 전환을 캡처해, 단계별 캡처·상세 설명이 있는 영상 분석 보고서와 회의록 형태 요약을 Markdown 으로 쓴다. 파일명은 영어 제목.",
+   "when": [
+    "이 영상(1편·2편) 분석해줘",
+    "유튜브 강의 정리",
+    "회의 녹음 회의록"
+   ],
+   "inputs": [
+    "영상 URL · 영상/음원 파일",
+    "--name · --lang · --separate · --minutes-only · --out-dir"
+   ],
+   "outputs": [
+    "<English-Title>.md",
+    "<English-Title>_assets/ (캡처·전사)"
+   ],
+   "examples": [
+    "/analyzing-media https://www.youtube.com/watch?v=… https://www.youtube.com/watch?v=… --out-dir ./Temporary",
+    "/analyzing-media meeting.m4a --minutes-only"
+   ],
+   "alternatives": [
+    {
+     "by": "오픈소스",
+     "what": "didntwatch · Hermes youtube-content · mrecek/skills yt-transcript · ZeroPointRepo/youtube-skills",
+     "note": "자막 요약만이면 대체. 장면 캡처 이미지·단계별 설명·회의록·whisper·로컬 음원은 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "tailoring-job-applications",
+   "cat": "content",
+   "title": "공고 맞춤 지원 서류",
+   "old": "(신규)",
+   "summary": "기본 이력서·경력기술서와 채용 공고(JD)를 분석해 7개 규칙(실무 투입형 첫 문장·키워드 3개·공백 비노출·숫자 없는 문장 → 지표 제안·직무 확장·질문 유도 한 줄 요약·10초 탈락 점검)을 적용한 이력서·자기소개서·경력기술서를 만든다.",
+   "when": [
+    "이 공고에 맞춰 이력서 다시 써줘",
+    "자기소개서·경력기술서 작성"
+   ],
+   "inputs": [
+    "기본 서류(docx·pdf·md·텍스트)",
+    "공고 URL·텍스트·이미지",
+    "--role · --from · --out-dir"
+   ],
+   "outputs": [
+    "이력서·자기소개서·경력기술서 .docx/.pdf",
+    "지원요약 .pptx/.pdf",
+    "검토리포트 .md"
+   ],
+   "examples": [
+    "/tailoring-job-applications ./resume.docx https://careers.example.com/jobs/123 --role \"백엔드 엔지니어\""
+   ],
+   "alternatives": [
+    {
+     "by": "오픈소스",
+     "what": "varunr89/resume-tailoring-skill · reactive-resume resume-tailor · resumasher",
+     "note": "영문 ATS 이력서 하나면 대체. 한국어 3종 동시·7개 규칙·docx/pptx/pdf 는 이 스킬"
+    },
+    {
+     "by": "Claude Code",
+     "what": "docx · pptx · pdf 스킬",
+     "note": "문서 형식만"
+    }
+   ]
+  },
+  {
+   "name": "reporting-token-usage",
+   "cat": "usage",
+   "title": "토큰 사용 보고서",
+   "old": "(신규)",
+   "summary": "작업 디렉토리에서 진행된 모든 Claude Code·Codex·Gemini CLI 세션(서브에이전트 포함)의 토큰을 중복 없이 모아 도구·모델·모듈·기능/화면·작업 유형(분석·전환·수정·신규 개발…)·단계·일·세션·요청별로 분류한다. 코드 구조 분석으로 분류 규칙 보강.",
+   "when": [
+    "이 프로젝트에 쓴 토큰 정리",
+    "모듈별·작업별 사용량",
+    "TOKEN-REPORT"
+   ],
+   "inputs": [
+    "--root(기본 작업 디렉토리) · --alias · --since · --until · --rules · --out"
+   ],
+   "outputs": [
+    "TOKEN-REPORT.md (+ .json · .rules.json)"
+   ],
+   "examples": [
+    "/reporting-token-usage",
+    "/reporting-token-usage --since 2026-11-01 --alias ~/old-path"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code · Gemini CLI · Codex",
+     "what": "/usage · /cost · /stats · /status",
+     "note": "현재 세션 합계"
+    },
+    {
+     "by": "오픈소스",
+     "what": "ccusage (npx ccusage@latest · @ccusage/codex) · tokenusage · cctrail",
+     "note": "일/월/세션 합계·비용이면 대체. 디렉토리 범위 + 모듈·기능·작업 유형 분류는 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "backing-up-sessions",
+   "cat": "usage",
+   "title": "세션 히스토리 백업",
+   "old": "wvs-report sess-bak",
+   "summary": "Claude Code·Codex·Gemini CLI 의 로컬 세션(대화·도구 입출력·서브에이전트·메모리)을 프로젝트별 Markdown 으로 증분 보존 백업한다. 원본이 삭제·compact 돼도 기존 기록 유지, 누락 검사, Claude SessionEnd 자동 훅.",
+   "when": [
+    "세션 히스토리 백업",
+    "대화 내용 백업"
+   ],
+   "inputs": [
+    "--agent claude-code|codex|gemini-cli · [OUT] · --install-hook"
+   ],
+   "outputs": [
+    "session-history/<프로젝트>.md + INDEX.md"
+   ],
+   "examples": [
+    "/backing-up-sessions --agent codex",
+    "/backing-up-sessions --agent claude-code --install-hook"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code · Gemini CLI",
+     "what": "/export · /chat save",
+     "note": "현재 대화 1건 — 여러 세션 증분·보존 백업은 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "drafting-dev-prd",
+   "cat": "dev",
+   "title": "개발용 PRD.md 초안",
+   "old": "wds-prd",
+   "summary": "기획서 PDF·MD·DOCX 여러 개와 짧은 설문(배포 형태 포함)으로 개발 착수용 PRD.md 를 만든다. 항목마다 출처(파일·쪽), 문서 간 상충은 Open Questions. --stack(풀스펙 기본)이면 유사 업종·플랫폼 서비스와 오픈소스 코드베이스(★ 실측)를 조사해 역할별 권장 언어 초안을 넣는다.",
+   "when": [
+    "기획서로 PRD 만들어줘",
+    "PRD.md 초안"
+   ],
+   "inputs": [
+    "기획 문서들",
+    "--name · --domain · --mode internet|hybrid|closed · --full · --stack"
+   ],
+   "outputs": [
+    "PRD.md",
+    ".wds/prd-sources/"
+   ],
+   "examples": [
+    "/drafting-dev-prd 기획서.pdf 기획서-ui-design.pdf --domain commerce",
+    "/drafting-dev-prd 기획서.pdf --domain govtech --mode closed --full"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "doc-coauthoring · AskUserQuestion",
+     "note": "설문 패턴 참고 — KSIC KPI·NFR 제안은 이 스킬"
+    },
+    {
+     "by": "Antigravity",
+     "what": "/grill-me · /plan",
+     "note": "인터뷰"
+    }
+   ]
+  },
+  {
+   "name": "recommending-tech-stack",
+   "cat": "dev",
+   "title": "스택·DB·배포 형태 추천",
+   "old": "wds-recommend",
+   "summary": "PRD·업종(KSIC 규제 오버레이)·배포 형태(인터넷망·하이브리드·폐쇄망)를 근거로 성능·보안·확장성·바이브 코딩(AI 에이전트) 적합도·폐쇄망 반입 용이성·국내 인력을 가중 점수화해 역할별(웹·API·코어·워커·ML·엣지) 언어와 프레임워크·prod DB 를 추천한다. 1군 Rust·Go·TypeScript 우선순위를 근거 점수와 분리해 표시하고, TIOBE·GitHub Octoverse·업종별 유사 오픈소스(★ 실측)를 근거로 붙인다.",
+   "when": [
+    "어떤 스택으로 만들까",
+    "폐쇄망에 납품할 서비스 언어 선택",
+    "Rust/Go/TS 중 무엇",
+    "DB 추천"
+   ],
+   "inputs": [
+    "PRD.md · 업종",
+    "--mode internet|hybrid|closed · --focus performance|security|scalability|vibe · --team · --ml · --db · --trends · --out"
+   ],
+   "outputs": [
+    "추천 표(역할별 언어·프로파일·DB·배포 형태·유사 코드베이스) · 선택 시 STACK-RECOMMENDATION.md · COMPLIANCE.md(도메인 오버레이)"
+   ],
+   "examples": [
+    "/recommending-tech-stack finance --mode hybrid",
+    "/recommending-tech-stack govtech --mode closed --team java --out",
+    "python3 scripts/rank_stack.py --domain media-gaming --focus performance"
+   ],
+   "alternatives": [
+    {
+     "by": "—",
+     "what": "공식 대응 없음",
+     "note": "업종 규제·배포 형태·AI 코딩 적합도를 함께 점수화하는 기능은 공식 스킬에 없음"
+    },
+    {
+     "by": "웹",
+     "what": "TIOBE · GitHub Octoverse · Stack Overflow Survey",
+     "note": "인기도 지표만 — 이 스킬은 이를 근거 중 하나로 사용"
+    }
+   ]
+  },
+  {
+   "name": "scaffolding-services",
+   "cat": "dev",
+   "title": "docker compose 골격 생성",
+   "old": "wds-scaffold",
+   "summary": "결정적 스크립트로 서비스 골격을 만든다 — local(SQLite)·prod(RDBMS) 2모드 compose, Makefile, CI, 모바일 프로파일, 다중 서비스 통합관리 workspace + release.sh.",
+   "when": [
+    "프로젝트 골격 만들어줘",
+    "docker compose 세팅"
+   ],
+   "inputs": [
+    "프로파일 id",
+    "--db · --extras · --workspace · --services · --target(기본 .)"
+   ],
+   "outputs": [
+    "Makefile · docker-compose*.yml · .env.* · test/ · CI"
+   ],
+   "examples": [
+    "/scaffolding-services python-fastapi --db postgres --extras redis"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "/init",
+     "note": "CLAUDE.md 만 생성 — 골격 대응 없음"
+    }
+   ]
+  },
+  {
+   "name": "implementing-prd-epics",
+   "cat": "dev",
+   "title": "PRD Epic 자동 구현",
+   "old": "wds-implement",
+   "summary": "PRD 의 Epic 을 계획표 확인 1회 후 차례로 구현 → test/impl/NN 시험 → 수정·재시험하고 README(한/영)·PRD 를 현행화한다. 반복 엔진은 플랫폼 공식 기능에 위임.",
+   "when": [
+    "PRD 전부 구현",
+    "implement"
+   ],
+   "inputs": [
+    "PRD.md",
+    "골격이 생성된 저장소"
+   ],
+   "outputs": [
+    "코드 · test/impl/NN/ · README 갱신"
+   ],
+   "examples": [
+    "/implementing-prd-epics"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "ralph-loop · /loop · feature-dev",
+     "note": "반복 엔진은 위임 — Epic 계획표·차수 규약·BLOCKED 처리는 이 스킬"
+    },
+    {
+     "by": "Antigravity",
+     "what": "/goal · /plan",
+     "note": ""
+    },
+    {
+     "by": "Cursor",
+     "what": "Background Agent",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "testing-implementation",
+   "cat": "dev",
+   "title": "시험 표준 실행",
+   "old": "wds-test",
+   "summary": "PRD 기반 시험 시나리오 작성 → 실행 → 실패 원인 수정·재시험 → result.md. 결과는 test/dev-env(환경 1회)와 test/impl/NN(차수별). E2E 는 공식 기능 위임.",
+   "when": [
+    "테스트 돌려줘",
+    "QA 시나리오"
+   ],
+   "inputs": [
+    "dev-env | impl NN"
+   ],
+   "outputs": [
+    "test/dev-env/ · test/impl/NN/result.md"
+   ],
+   "examples": [
+    "/testing-implementation dev-env"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "webapp-testing · /verify · /run",
+     "note": "E2E·UI 검증 위임"
+    },
+    {
+     "by": "Antigravity · Cursor",
+     "what": "/browser · Browser 서브에이전트",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "reviewing-implementation",
+   "cat": "dev",
+   "title": "구현 리뷰",
+   "old": "wds-review",
+   "summary": "공식 /code-review·/security-review 결과를 병합하고, 레벨별 라인 리뷰와 라이선스/상용화 등급을 .review/ 에 정리한다.",
+   "when": [
+    "구현 리뷰",
+    "PR 전에 검토"
+   ],
+   "inputs": [
+    "대상 경로 · 레벨"
+   ],
+   "outputs": [
+    ".review/"
+   ],
+   "examples": [
+    "/reviewing-implementation"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "/code-review · pr-review-toolkit · /security-review",
+     "note": "결함·보안은 공식 대체"
+    },
+    {
+     "by": "Cursor · Codex",
+     "what": "Bugbot · /review",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "updating-living-docs",
+   "cat": "dev",
+   "title": "요구 변경 → 문서 현행화",
+   "old": "wds-living-doc",
+   "summary": "요구사항 변경을 받아 PRD·README·시험 문서·설계 문서 전체를 일관되게 갱신하고 변경 이력을 남긴다.",
+   "when": [
+    "요구사항 바뀌었어, 문서 전부 갱신",
+    "req update"
+   ],
+   "inputs": [
+    "변경 요청"
+   ],
+   "outputs": [
+    "갱신된 PRD.md · README · test 문서"
+   ],
+   "examples": [
+    "/updating-living-docs \"결제 수단에 카카오페이 추가\""
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "claude-md-management(부분) · doc-coauthoring",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "reverse-engineering-prd",
+   "cat": "dev",
+   "title": "소스 → PRD 역도출",
+   "old": "wds-reverse-prd",
+   "summary": "기존 소스 코드에서 기능·데이터 모델·API·비기능 요구를 읽어 drafting-dev-prd 형식의 PRD 를 역으로 만든다.",
+   "when": [
+    "이 코드로 PRD 만들어줘",
+    "레거시 문서화"
+   ],
+   "inputs": [
+    "대상 경로"
+   ],
+   "outputs": [
+    "PRD.md"
+   ],
+   "examples": [
+    "/reverse-engineering-prd ./legacy"
+   ],
+   "alternatives": [
+    {
+     "by": "모든 에이전트",
+     "what": "/init",
+     "note": "코드 → 컨텍스트 파일(부분)"
+    }
+   ]
+  },
+  {
+   "name": "designing-ui-ux",
+   "cat": "dev",
+   "title": "UI/UX 설계 보조",
+   "old": "wds-ui-design",
+   "summary": "국내 레퍼런스 사이트·KWCAG 2.2 접근성·플랫폼(SwiftUI/Compose/Flutter) 디자인 델타를 반영해 UI 설계안을 만든다. 미학·구현은 frontend-design 에 위임.",
+   "when": [
+    "화면 디자인 방향",
+    "접근성 기준 반영"
+   ],
+   "inputs": [
+    "PRD · 플랫폼"
+   ],
+   "outputs": [
+    "UI 설계 문서"
+   ],
+   "examples": [
+    "/designing-ui-ux"
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "frontend-design · theme-factory",
+     "note": "미학·구현은 위임 — 국내 레퍼런스·KWCAG 델타는 이 스킬"
+    }
+   ]
+  },
+  {
+   "name": "standardizing-agent-setup",
+   "cat": "dev",
+   "title": "팀 표준 배포",
+   "old": "wds-standardize",
+   "summary": "프로젝트에 AGENTS.md 관리 블록 1개와 개발 라이프사이클 스킬을 Claude Code·Cursor·Antigravity·Copilot·Codex 공식 경로로 배포한다(+ SessionStart 훅 선택).",
+   "when": [
+    "팀 저장소에 표준 배포",
+    "Cursor/Codex 에서도 쓰게"
+   ],
+   "inputs": [
+    "--tool claude|cursor|antigravity|copilot|codex|all · --hooks"
+   ],
+   "outputs": [
+    "AGENTS.md · .claude/skills · .agents/skills …"
+   ],
+   "examples": [
+    "/standardizing-agent-setup --tool all --hooks"
+   ],
+   "alternatives": [
+    {
+     "by": "모든 에이전트",
+     "what": "AGENTS.md 네이티브 판독 · npx skills add",
+     "note": "규칙 복사 대신 AGENTS.md 1개 + 스킬 정본"
+    }
+   ]
+  },
+  {
+   "name": "converting-to-pdf",
+   "cat": "utils",
+   "title": "문서 → PDF 변환",
+   "old": "wvs pdf",
+   "cli": "wise pdf",
+   "summary": "Markdown(Mermaid 포함)은 다이어그램을 PNG 로 렌더해 pandoc + xelatex(한글 글꼴)로, docx·pptx 는 LibreOffice 로 PDF 를 만든다. 툴체인 점검·설치 안내.",
+   "when": [
+    "PDF 로 변환",
+    "md to pdf"
+   ],
+   "inputs": [
+    "file.md | .docx | .pptx",
+    "-C(중간 산출물 삭제)"
+   ],
+   "outputs": [
+    "같은 이름의 .pdf"
+   ],
+   "examples": [
+    "wise pdf REPORT.md -C",
+    "wise pdf \"A+B.docx\""
+   ],
+   "alternatives": [
+    {
+     "by": "Claude Code",
+     "what": "pdf · docx · pptx 스킬 (document-skills)",
+     "note": "일반 PDF 생성·편집은 대체. Mermaid + 한글 + xelatex 출판 품질은 이 스킬"
+    },
+    {
+     "by": "도구",
+     "what": "pandoc · soffice --convert-to pdf",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "syncing-folders",
+   "cat": "utils",
+   "title": "안전한 폴더 동기화",
+   "old": "wsync.sh",
+   "cli": "wise sync",
+   "summary": "rsync 2단계로 증분 동기화한다 — 대상에서 사라지거나 덮어쓸 파일은 DST/.recycle 로 옮겨 보존한 뒤 추가·수정분만 반영. 다중 원본·원격·sudo·상세 모드·제외 목록 관리.",
+   "when": [
+    "폴더 백업 동기화",
+    "rsync 로 미러링"
+   ],
+   "inputs": [
+    "SRC... DST",
+    "--detail · --no-recycle · --sudo · rsync 옵션(-n 등)",
+    "--add-exclude · --del-exclude · --list-excludes"
+   ],
+   "outputs": [
+    "DST 동기화 + DST/.recycle"
+   ],
+   "examples": [
+    "wise sync ./data/ /mnt/backup -aH -n",
+    "wise sync --add-exclude '*.log'"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "rsync --backup-dir · rclone",
+     "note": "rsync 를 직접 다룰 수 있으면 대체"
+    }
+   ]
+  },
+  {
+   "name": "shortening-filenames",
+   "cat": "utils",
+   "title": "긴 파일명 단축",
+   "old": "shorten_webloc_filenames.sh",
+   "cli": "wise shorten",
+   "summary": "UTF-8 255바이트를 넘는 파일명(기본 *.webloc)을 앞부분 + 원래 이름 해시 10자리로 줄여 복사·동기화·압축 오류를 막는다.",
+   "when": [
+    "File name too long",
+    "webloc 이름 줄이기"
+   ],
+   "inputs": [
+    "[root] [하위 경로]",
+    "--dry-run · --pattern · --max-bytes"
+   ],
+   "outputs": [
+    "이름이 바뀐 파일"
+   ],
+   "examples": [
+    "wise shorten --dry-run",
+    "wise shorten --pattern '*' ./downloads"
+   ],
+   "alternatives": [
+    {
+     "by": "—",
+     "what": "공식 대응 없음",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "archiving-files",
+   "cat": "utils",
+   "title": "tar.gz 압축",
+   "old": "archive-tgz.sh",
+   "cli": "wise archive",
+   "summary": "기본 제외 규칙(.git·node_modules·빌드 산출물)으로 tar.gz 를 만들고 크기 분할·원본 삭제·dry-run 을 지원한다.",
+   "when": [
+    "이 폴더 압축",
+    "tar.gz"
+   ],
+   "inputs": [
+    "paths",
+    "-F · --split · --remove · --dry-run"
+   ],
+   "outputs": [
+    "*.tar.gz (분할 시 .partNN)"
+   ],
+   "examples": [
+    "wise archive -F out.tar.gz ./src"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "tar",
+     "note": "대체 가능"
+    }
+   ]
+  },
+  {
+   "name": "cleaning-os-junk",
+   "cat": "utils",
+   "title": "OS 임시 파일 정리",
+   "old": "cleanup-meta.sh",
+   "cli": "wise clean",
+   "summary": ".DS_Store·._*·__pycache__·Thumbs.db 등 OS·도구 임시 파일과 폴더를 찾아 지운다. 사용자 패턴·dry-run.",
+   "when": [
+    ".DS_Store 지워줘",
+    "임시 파일 정리"
+   ],
+   "inputs": [
+    "[dir]",
+    "--dry-run · -y · -D/-F/-E"
+   ],
+   "outputs": [
+    "삭제 목록"
+   ],
+   "examples": [
+    "wise clean . --dry-run"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "find … -delete",
+     "note": "대체 가능"
+    }
+   ]
+  },
+  {
+   "name": "deduplicating-bookmarks",
+   "cat": "utils",
+   "title": "Chrome 북마크 중복 제거",
+   "old": "chrome-bookmarks-dedup.sh",
+   "cli": "wise bookmarks",
+   "summary": "Chrome Bookmarks JSON 에서 중복 URL 을 폴더 단위 또는 전역으로 제거한다. URL 정규화·.bak 백업·dry-run.",
+   "when": [
+    "북마크 중복 정리"
+   ],
+   "inputs": [
+    "-i Bookmarks",
+    "--mode folder|global · -o · --dry-run"
+   ],
+   "outputs": [
+    "정리된 Bookmarks (+ .bak)"
+   ],
+   "examples": [
+    "wise bookmarks -i Bookmarks --dry-run"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "브라우저 확장",
+     "note": "대체 가능"
+    }
+   ]
+  },
+  {
+   "name": "deploying-mobile-apps",
+   "cat": "utils",
+   "title": "iOS·Android 스토어 배포",
+   "old": "deploy-ios-testflight.sh · deploy-android-play.sh",
+   "cli": "wise deploy",
+   "summary": "iOS 는 Xcode archive → TestFlight(빌드 번호 +1), Android 는 Gradle → Google Play(fastlane, versionCode +1, internal 트랙)로 올린다.",
+   "when": [
+    "TestFlight 업로드",
+    "Play 스토어 배포"
+   ],
+   "inputs": [
+    "ios|android <project>",
+    "--reconfigure · --reuse-archive"
+   ],
+   "outputs": [
+    "스토어 업로드 · .deploy-*.env"
+   ],
+   "examples": [
+    "wise deploy ios ./app",
+    "wise deploy android ./app"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "fastlane pilot·supply · Xcode Cloud · Gradle Play Publisher",
+     "note": "CI/CD 가 있으면 대체"
+    }
+   ]
+  },
+  {
+   "name": "bootstrapping-service-deploy",
+   "cat": "utils",
+   "title": "표준 서비스 배포 부트스트랩",
+   "old": "dist-ss-tui.sh · dist-standard-service.sh",
+   "cli": "wise dist",
+   "summary": "여러 서비스 저장소를 받아 Docker·compose·Makefile 로 표준 배포 환경을 구성한다. TUI·비대화 --cli·구 판 --classic, gh/PAT 인증.",
+   "when": [
+    "서버 배포 환경 구성",
+    "여러 저장소 compose 배포"
+   ],
+   "inputs": [
+    "-I \"<repo urls>\"",
+    "--cli · --no-run · --classic"
+   ],
+   "outputs": [
+    "동기화된 저장소 · compose · Makefile"
+   ],
+   "examples": [
+    "wise dist",
+    "wise dist -I \"<url1> <url2>\" --cli"
+   ],
+   "alternatives": [
+    {
+     "by": "도구",
+     "what": "gh repo clone + docker compose",
+     "note": "대체 가능"
+    }
+   ]
+  }
+ ]
+}

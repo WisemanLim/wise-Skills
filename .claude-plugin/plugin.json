@@ -1,0 +1,23 @@
+{
+  "name": "wise-skills",
+  "version": "2.0.0",
+  "description": "wise-Skills — 30 task-named agent skills + `wise` CLI: repository analysis & review, research reports / PRD (docx·pdf·pptx), video·audio analysis, JD-tailored job applications, workspace token usage report, session backup, development lifecycle (PRD → stack → scaffold → implement → test → review), file & deploy utilities",
+  "author": {
+    "name": "Wiseman Lim"
+  },
+  "repository": "https://github.com/WisemanLim/wise-Skills",
+  "keywords": [
+    "skills",
+    "prd",
+    "report",
+    "resume",
+    "video",
+    "token",
+    "scaffold",
+    "review"
+  ],
+  "agents": [
+    "./agents/dev-architect.md"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

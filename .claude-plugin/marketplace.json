@@ -1,0 +1,15 @@
+{
+  "name": "wise-skills",
+  "owner": {
+    "name": "Wiseman Lim"
+  },
+  "description": "wise-Skills — 30 task-named agent skills + `wise` CLI: repository analysis & review, research reports / PRD (docx·pdf·pptx), video·audio analysis, JD-tailored job applications, workspace token usage report, session backup, development lifecycle (PRD → stack → scaffold → implement → test → review), file & deploy utilities",
+  "plugins": [
+    {
+      "name": "wise-skills",
+      "source": "./",
+      "description": "wise-Skills for Claude Code (namespaced as /wise-skills:<skill>).",
+      "version": "2.0.0"
+    }
+  ]
+}

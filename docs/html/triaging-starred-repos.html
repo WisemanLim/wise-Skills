@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>triaging-starred-repos — wise-Skills</title><meta name="description" content="GitHub 스타 목록(pub-star-classifier MD) 전체를 카테고리·랭크 버킷으로 나눠 저장소마다 구조·상용화·가이드 문서를 일괄 생성한다. 이전 목록과 비교해 신규분만 증분 처리."><style>
+:root{--bg:#fbfbfa;--fg:#1d1f23;--muted:#5d6470;--line:#e3e5e8;--card:#ffffff;--accent:#1f4e8c;--accent-weak:#e8eef8;--code:#f3f4f6;--chip:#eef0f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--fg:#e7e9ee;--muted:#9aa3b2;--line:#2a2f37;--card:#181b21;--accent:#7fb0ff;--accent-weak:#1c2a40;--code:#1f232a;--chip:#232831}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+header h1{margin:0 0 4px;font-size:28px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg)}
+input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin:12px 0 4px}
+section{margin-top:36px}
+section h2{font-size:20px;margin:0 0 2px}
+section .lead{color:var(--muted);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--accent)}
+.card .t{font-weight:600;margin:2px 0 6px}
+.card .s{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.badge{display:inline-block;background:var(--accent-weak);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+ul{margin:6px 0 6px 20px;padding:0}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}header h1{font-size:23px}}
+footer{margin-top:48px;color:var(--muted);font-size:12.5px}
+</style></head>
+<body><div class="wrap"><div class="crumb"><a href="index.html">스킬 안내서</a> › <a href="index.html#review">저장소 분석·리뷰</a></div>
+<header><h1><code style="font-size:.8em">triaging-starred-repos</code></h1><p>스타 목록 일괄 분석 <span class="badge">Repository analysis &amp; review</span><span class="badge">이전: wvs-review --stars</span></p></header>
+<div class="box">GitHub 스타 목록(pub-star-classifier MD) 전체를 카테고리·랭크 버킷으로 나눠 저장소마다 구조·상용화·가이드 문서를 일괄 생성한다. 이전 목록과 비교해 신규분만 증분 처리.</div>
+<div class="two"><div class="box"><b>이럴 때</b><ul><li>내 스타 저장소 전부 분석</li><li>새로 스타한 것만 분석</li></ul></div><div class="box"><b>입력·옵션</b><ul><li>스타 목록 MD</li><li>--previous · --level 1-3 · --depth mass|deep|hybrid · --workers</li></ul></div></div>
+<div class="box"><b>산출물</b> <span class="badge">기본 위치: 작업 디렉토리</span><ul><li>.review/&lt;카테고리&gt;/&lt;랭크&gt;/&lt;slug&gt;_REVIEW*.md + 종합 요약</li></ul></div>
+<div class="box"><b>사용 예</b><pre><code>/triaging-starred-repos stars-new.md --previous stars-old.md --depth hybrid</code></pre>
+<b>이 스킬만 설치</b><pre><code>npx skills add WisemanLim/wise-Skills --skill triaging-starred-repos
+curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash -s -- --skills triaging-starred-repos</code></pre></div>
+<div class="box"><b>기본 제공·오픈소스 대안</b><table><tr><th>제공</th><th>기능·스킬</th><th>판단</th></tr><tr><td>—</td><td>공식 대응 없음</td><td>수백~수천 저장소 일괄·증분 분석</td></tr></table></div>
+<div class="box"><b>에이전트가 보는 설명(description)</b><p style="font-size:13.5px;color:var(--muted)">GitHub 스타 목록(pub-star-classifier MD) 전체를 카테고리·랭크 버킷으로 나눠 저장소마다 구조·상용화·가이드 문서를 일괄 생성한다 — 이전 목록과 비교한 신규분만 증분 분석, mass/deep/hybrid 깊이, 병렬 clone. Use for &#x27;스타 목록 일괄 분석&#x27;, &#x27;analyze all my starred repos&#x27;.</p>
+<p>절차 원문: <a href="../../skills/triaging-starred-repos/SKILL.md"><code>skills/triaging-starred-repos/SKILL.md</code></a></p></div>
+<p style="font-size:13.5px">같은 분류: <a href="analyzing-repositories.html">analyzing-repositories</a> · <a href="auditing-commercial-readiness.html">auditing-commercial-readiness</a> · <a href="writing-onboarding-guides.html">writing-onboarding-guides</a> · <a href="explaining-code-by-level.html">explaining-code-by-level</a></p>
+<footer>wise-Skills 2.0.0 · 이 문서는 <code>docs/catalog.json</code> 에서 <code>scripts/build_docs.py</code> 로 생성된다.</footer></div></body></html>
