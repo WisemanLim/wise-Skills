@@ -1,6 +1,6 @@
 # wise-Skills
 
-**코딩 에이전트용 스킬 30개 · 서브에이전트 1개 · 터미널 CLI `wise`.**
+**코딩 에이전트용 스킬 31개 · 서브에이전트 1개 · 터미널 CLI `wise`.**
 스킬 하나가 작업 하나를 맡는다(`/analyzing-media`, `/reporting-token-usage` …). 모드를 파라미터로 고르는 대신 **이름만 보고 고를 수 있는 작업 단위 스킬**로 나눴다 — [Anthropic Agent Skills 작성 지침](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices)의 이름 규칙(소문자·하이픈·동명사형, 예: `processing-pdfs`)과 [anthropics/skills](https://github.com/anthropics/skills)·[skills.sh](https://skills.sh) 의 "한 스킬 = 한 일" 관례를 따른다.
 Claude Code, Claude Desktop, Codex(ChatGPT), Cursor, Gemini CLI, Antigravity, Windsurf, Devin, OpenCode, GitHub Copilot CLI, Command Code, Grok Build, OMP, VS Code 에 설치된다.
 
@@ -120,6 +120,7 @@ npx skills remove analyzing-media                                               
 | 스킬 | 하는 일 | 산출물 |
 |---|---|---|
 | [`analyzing-media`](docs/html/analyzing-media.html) | 영상(YouTube 시리즈·로컬)·음원 → 자막/whisper 전사 + 장면 캡처 → 단계별 캡처·상세 설명 보고서 + 회의록 요약 | `<English-Title>.md` + `_assets/` |
+| [`brief-analysis`](docs/html/brief-analysis.html) | 첨부 이미지·md·사이트 → 상세 분석 전 예비 분석: 항목 인벤토리·저장소 실존 확인·규모/위험·`writing-analysis-reports` 권장 옵션 | `<Title>-brief.md` |
 | [`tailoring-job-applications`](docs/html/tailoring-job-applications.html) | 기본 서류 + 공고(JD) → 7개 규칙 적용 이력서·자기소개서·경력기술서 | `.docx/.pdf` × 3 + 지원요약 `.pptx/.pdf` + 검토리포트 |
 
 ### 3.4 세션·사용량
@@ -169,6 +170,7 @@ npx skills remove analyzing-media                                               
 /explaining-code-by-level ./src --reader 0
 
 # 보고서·PRD
+/brief-analysis                                                         (도식 첨부 — 상세 분석 전 예비 분석)
 /writing-analysis-reports --title "OCR+PDF Extractors"                          (도식 첨부)
 /writing-prd-documents docs/requirements.md ui-mock.png https://github.com/langgenius/dify
 /summarizing-oss-repos --categories "Model & Data Security"                      (인포그래픽 첨부)
@@ -214,6 +216,7 @@ wise shorten --dry-run
 | `summarizing-oss-repos` · `writing-analysis-reports` | Research · `deep-research` | Deep Research | — | Deep research | — | **부분** — 조사 요약만이면 대체. clone·GitHub/arXiv 실측 검증·품질 게이트·docx 양식은 이 스킬 |
 | `writing-prd-documents` · `drafting-dev-prd` | `doc-coauthoring` · AskUserQuestion | `/grill-me` · `/plan` | Plan 모드 | Plan 모드 | PRD 템플릿 스킬 다수 | **유지** — RQ↔FR 100% 추적·화면설계서·KSIC KPI/NFR |
 | `analyzing-media` | — | Gemini 앱 YouTube 요약(웹) | — | — | [didntwatch](https://github.com/ewro/didntwatch) · [Hermes youtube-content](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/media/media-youtube-content) · [mrecek/skills yt-transcript](https://github.com/mrecek/skills) (`npx skills add mrecek/skills --skill yt-transcript`) · [ZeroPointRepo/youtube-skills](https://cdn.jsdelivr.net/gh/ZeroPointRepo/youtube-skills@main/README.md) | **부분** — 자막 요약만이면 오픈소스로 충분. 장면 캡처·단계별 상세 설명·회의록·whisper·로컬 음원은 이 스킬 |
+| `brief-analysis` | — | — | — | — | — | **유지** — 첨부 요약은 일반 대화로 대체 가능. 항목 인벤토리·저장소 실존 확인·상세 분석 권장 옵션은 이 스킬 |
 | `tailoring-job-applications` | `docx`·`pptx`·`pdf` 스킬(형식) | — | — | — | [varunr89/resume-tailoring-skill](https://skills.sh/varunr89/resume-tailoring-skill/resume-tailoring) (`npx skills add varunr89/resume-tailoring-skill`) · [reactive-resume resume-tailor](https://www.skills.sh/reactive-resume/skills/resume-tailor) · [resumasher](https://earino.github.io/resumasher/) | **부분** — 영문 ATS 이력서 하나면 대체. 한국어 3종 동시·7개 규칙·docx/pptx/pdf 는 이 스킬 |
 | `reporting-token-usage` | `/usage` · `/cost` | `/stats` | 계정 대시보드 | `/status` | [ccusage](https://github.com/ryoppippi/ccusage) (`npx ccusage@latest`, `npx @ccusage/codex@latest`) · [tokenusage](https://docs.rs/crate/tokenusage/1.5.1) · [cctrail](https://pypi.org/project/cctrail/) | **부분** — 일/월/세션 합계·비용이면 ccusage 로 대체. 디렉토리 범위 + 모듈·기능·작업 유형 분류는 이 스킬 |
 | `backing-up-sessions` | `/export` | `/chat save` | — | `codex resume` | — | **유지** — 여러 세션 증분·보존 백업 |
@@ -313,7 +316,7 @@ bin/wise                    터미널 진입점 원본 (유틸리티 스킬마�
 .claude-plugin/             Claude Code 플러그인·마켓플레이스 매니페스트
 agents/dev-architect.md     개발 흐름 서브에이전트
 hooks/ · scripts/           SessionStart 훅(PRD 감지 시 안내) · build_docs.py(HTML 설명서 생성)
-skills/<30개>/              SKILL.md · references/ · scripts/ · templates/ · assets/ — 각 스킬은 단독 설치로 동작(자급식)
+skills/<31개>/              SKILL.md · references/ · scripts/ · templates/ · assets/ — 각 스킬은 단독 설치로 동작(자급식)
 docs/catalog.json           스킬 카탈로그 정본(분류·요약·사용 예·대안) → docs/html/*.html
 tests/                      run.sh — 메타데이터·문법·shellcheck·공유 사본 동일성·설치기·스모크 빌드·신규 스킬 회귀·카탈로그 일치
 ```

@@ -2,7 +2,7 @@
 { # Truncation guard: bash reads the whole brace group before running anything, so a partial `curl | bash` download fails to parse instead of half-running.
 set -euo pipefail
 
-# wise-Skills installer — 30 task skills (analysis · reports · documents · usage · dev lifecycle · utilities) + `wise` CLI
+# wise-Skills installer — 31 task skills (analysis · reports · documents · usage · dev lifecycle · utilities) + `wise` CLI
 #   curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/WisemanLim/wise-Skills/main/install.sh | bash -s -- --client claude-code,codex
 #   ./install.sh --list | --dry-run | --uninstall | --scope project | --desktop-zip | --bin-dir ~/.local/bin

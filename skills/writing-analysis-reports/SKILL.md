@@ -9,6 +9,7 @@ Arguments: $ARGUMENTS
 > 호스트가 `$ARGUMENTS` 를 치환하지 않으면 요청문에서 입력·옵션을 읽는다. 첨부 이미지는 대화의 이미지·경로·URL 모두 허용.
 
 **산출물**: `<OUT>/<제목>.docx/.pdf` + `<제목>_assets/` (OUT = 작업 디렉토리 또는 `--out-dir`)
+**사전 단계(선택)**: `brief-analysis` 가 만든 `*-brief.md` 가 작업 디렉토리에 있으면 그 항목 인벤토리·권장 옵션을 출발점으로 쓴다.
 **절차**: 시작할 때 `references/deep.md` 를 읽고 그대로 따른다. 결과(보고서 + `_assets/research`)는 `writing-prd-documents` 의 입력으로 그대로 쓴다.
 
 ```text
