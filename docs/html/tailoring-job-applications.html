@@ -38,7 +38,7 @@ footer{margin-top:48px;color:var(--muted);font-size:12.5px}
 </style></head>
 <body><div class="wrap"><div class="crumb"><a href="index.html">스킬 안내서</a> › <a href="index.html#content">콘텐츠·문서 작성</a></div>
 <header><h1><code style="font-size:.8em">tailoring-job-applications</code></h1><p>공고 맞춤 지원 서류 <span class="badge">Media &amp; personal documents</span><span class="badge">이전: (신규)</span></p></header>
-<div class="box">기본 이력서·경력기술서와 채용 공고(JD)를 분석해 7개 규칙(실무 투입형 첫 문장·키워드 3개·공백 비노출·숫자 없는 문장 → 지표 제안·직무 확장·질문 유도 한 줄 요약·10초 탈락 점검)을 적용한 이력서·자기소개서·경력기술서를 만든다.</div>
+<div class="box">기본 이력서·경력기술서와 채용 공고(JD)를 분석해 7개 규칙(실무 투입형 첫 문장·키워드 3개·공백 비노출·숫자 없는 문장 → 지표 제안·직무 확장·질문 유도 한 줄 요약·10초 탈락 점검)을 적용한 이력서·자기소개서·경력기술서를 만든다.<br><b>영문판 기준</b>: 영문 서류를 먼저 완성하고 한글판을 파생한다. <code>--lang en</code> 빌드는 영문 레주메 문장부호(가운뎃점·물결표·마침표 날짜·괄호 앞 공백·전각 기호)를 <code>punctuation_issues</code> 로 점검한다 — <code>references/english-resume.md</code>.</div>
 <div class="two"><div class="box"><b>이럴 때</b><ul><li>이 공고에 맞춰 이력서 다시 써줘</li><li>자기소개서·경력기술서 작성</li></ul></div><div class="box"><b>입력·옵션</b><ul><li>기본 서류(docx·pdf·md·텍스트)</li><li>공고 URL·텍스트·이미지</li><li>--role · --from · --out-dir</li></ul></div></div>
 <div class="box"><b>산출물</b> <span class="badge">기본 위치: 작업 디렉토리</span><ul><li>이력서·자기소개서·경력기술서 .docx/.pdf</li><li>지원요약 .pptx/.pdf</li><li>검토리포트 .md</li></ul></div>
 <div class="box"><b>사용 예</b><pre><code>/tailoring-job-applications ./resume.docx https://careers.example.com/jobs/123 --role &quot;백엔드 엔지니어&quot;</code></pre>

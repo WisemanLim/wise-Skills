@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tailoring-job-applications 빌더 — content.json → 이력서 · 자기소개서 · 경력기술서 (.docx/.pdf) + 지원 요약 발표자료(.pptx/.pdf).
 
-사용: build_career_docs.py content.json [--out DIR] [--prefix 이름_회사] [--no-pdf] [--font "Apple SD Gothic Neo"]
+사용: build_career_docs.py content.json [--out DIR] [--prefix 이름_회사] [--no-pdf] [--lang ko|en] [--font "Apple SD Gothic Neo"]
 필요: python-docx, python-pptx (없으면 설치 안내 후 종료) · PDF: LibreOffice(soffice).
 content.json 스키마: references/content-schema.md
 """
@@ -19,6 +19,19 @@ except ImportError:
     sys.exit("ERROR: python-docx · python-pptx 필요 — python3 -m venv .venv && .venv/bin/pip install python-docx python-pptx 후 .venv/bin/python 으로 실행")
 
 ACCENT = RGBColor(0x1F, 0x3A, 0x5F)
+EN = {'이력서': 'Resume', '경력기술서': 'Career Statement', '자기소개서': 'Cover Letter', '핵심 역량': 'Core Competencies', '경력': 'Experience', '기술': 'Skills', '학력': 'Education', '자격·수상': 'Certifications and Awards', '분야': 'Area', '기간': 'Period', '학교': 'School', '전공·학위': 'Degree', '회사': 'Company', '직무': 'Role', '요약': 'Summary', '경력 요약': 'Experience Summary', '주요 프로젝트': 'Key Projects', '역할': 'Role', '과제·문제': 'Challenge', '수행 내용': 'Actions', '성과': 'Results', '경력 하이라이트': 'Experience Highlights', '지원 동기와 기여': 'Motivation and Contribution'}
+LANG = "ko"
+
+
+def T(k):
+    return EN.get(k, k) if LANG == "en" else k
+
+
+def sep():
+    # 영문은 가운뎃점(·) 금지 — references/english-resume.md
+    return " | " if LANG == "en" else "  ·  "
+
+
 NUM = re.compile(r"\d")
 
 
@@ -81,42 +94,42 @@ def header_block(d, c, doc_title):
     a, tg = c["applicant"], c.get("target", {})
     para(d, doc_title, bold=True, size=20, color=ACCENT, space=2)
     para(d, f"{a.get('name', '')}  |  {tg.get('role', '')}" + (f"  @ {tg['company']}" if tg.get("company") else ""), bold=True, size=12, space=2)
-    contact = "  ·  ".join(x for x in [a.get("email"), a.get("phone")] + list(a.get("links") or []) if x)
+    contact = sep().join(x for x in [a.get("email"), a.get("phone")] + list(a.get("links") or []) if x)
     if contact: para(d, contact, size=9, color=RGBColor(0x55, 0x55, 0x55), space=8)
 
 
 def build_resume(c, font):
-    d = new_doc(font); header_block(d, c, "이력서")
+    d = new_doc(font); header_block(d, c, T("이력서"))
     if c.get("headline"): para(d, c["headline"], bold=True, size=13, color=ACCENT, space=6)
     if c.get("summary"): para(d, c["summary"], space=8)
     if c.get("competencies"):
-        d.add_heading("핵심 역량", 2)
+        d.add_heading(T("핵심 역량"), 2)
         for x in c["competencies"]:
             p = d.add_paragraph(style="List Bullet"); r = p.add_run(x["name"] + " — "); r.bold = True; p.add_run(x.get("desc", ""))
     if c.get("experience"):
-        d.add_heading("경력", 2)
+        d.add_heading(T("경력"), 2)
         for e in c["experience"]:
-            para(d, f"{e['company']} · {e.get('role', '')}", bold=True, space=0)
+            para(d, f"{e['company']}{' |' if LANG == 'en' else ' ·'} {e.get('role', '')}", bold=True, space=0)
             para(d, e.get("period", ""), size=9, color=RGBColor(0x66, 0x66, 0x66), space=2)
             if e.get("summary"): para(d, e["summary"], space=2)
             bullets(d, e.get("achievements"))
     if c.get("skills"):
-        d.add_heading("기술", 2)
-        table(d, [["분야", "기술"]] + [[k, ", ".join(v)] for k, v in c["skills"].items()], [4, 13])
+        d.add_heading(T("기술"), 2)
+        table(d, [[T("분야"), T("기술")]] + [[k, ", ".join(v)] for k, v in c["skills"].items()], [4, 13])
     if c.get("education"):
-        d.add_heading("학력", 2)
-        table(d, [["기간", "학교", "전공·학위"]] + [[x.get("period", ""), x.get("school", ""), x.get("degree", "")] for x in c["education"]], [4, 6, 7])
+        d.add_heading(T("학력"), 2)
+        table(d, [[T("기간"), T("학교"), T("전공·학위")]] + [[x.get("period", ""), x.get("school", ""), x.get("degree", "")] for x in c["education"]], [4, 6, 7])
     if c.get("certifications"):
-        d.add_heading("자격·수상", 2); bullets(d, c["certifications"])
+        d.add_heading(T("자격·수상"), 2); bullets(d, c["certifications"])
     return d
 
 
 def build_career(c, font):
-    d = new_doc(font); header_block(d, c, "경력기술서")
+    d = new_doc(font); header_block(d, c, T("경력기술서"))
     if c.get("summary"): para(d, c["summary"], space=8)
-    rows = [["기간", "회사", "직무", "요약"]] + [[e.get("period", ""), e["company"], e.get("role", ""), e.get("summary", "")] for e in c.get("experience", [])]
+    rows = [[T("기간"), T("회사"), T("직무"), T("요약")]] + [[e.get("period", ""), e["company"], e.get("role", ""), e.get("summary", "")] for e in c.get("experience", [])]
     if len(rows) > 1:
-        d.add_heading("경력 요약", 2); table(d, rows, [3.5, 3.5, 3, 7])
+        d.add_heading(T("경력 요약"), 2); table(d, rows, [3.5, 3.5, 3, 7])
     for e in c.get("experience", []):
         d.add_heading(f"{e['company']} — {e.get('role', '')} ({e.get('period', '')})", 2)
         if e.get("summary"): para(d, e["summary"])
@@ -125,16 +138,16 @@ def build_career(c, font):
             project(d, p)
     rest = [p for p in c.get("projects", []) if p.get("company") not in {e["company"] for e in c.get("experience", [])}]
     if rest:
-        d.add_heading("주요 프로젝트", 2)
+        d.add_heading(T("주요 프로젝트"), 2)
         for p in rest: project(d, p)
     return d
 
 
 def project(d, p):
     d.add_heading(f"{p['name']}" + (f" ({p['period']})" if p.get("period") else ""), 3)
-    meta = [["역할", p.get("role", "")], ["기술", ", ".join(p.get("stack", []))]]
+    meta = [[T("역할"), p.get("role", "")], [T("기술"), ", ".join(p.get("stack", []))]]
     table(d, [r for r in meta if r[1]], [3, 14], header=False)
-    for label, key in (("과제·문제", "problem"), ("수행 내용", "actions"), ("성과", "results")):
+    for label, key in ((T("과제·문제"), "problem"), (T("수행 내용"), "actions"), (T("성과"), "results")):
         v = p.get(key)
         if not v: continue
         para(d, label, bold=True, space=1)
@@ -142,7 +155,7 @@ def project(d, p):
 
 
 def build_cover(c, font):
-    d = new_doc(font); header_block(d, c, "자기소개서")
+    d = new_doc(font); header_block(d, c, T("자기소개서"))
     for sec in c.get("cover_letter", []):
         d.add_heading(sec["heading"], 2)
         for chunk in re.split(r"\n\s*\n", sec.get("body", "")):
@@ -172,14 +185,14 @@ def build_deck(c, font):
         return s
 
     a, tg = c["applicant"], c.get("target", {})
-    slide(f"{a.get('name', '')} — {tg.get('role', '')}", [tg.get("company", ""), *(x for x in [a.get("email"), a.get("phone")] if x)], big=c.get("headline", ""))
-    if c.get("competencies"): slide("핵심 역량", [f"{x['name']}: {x.get('desc', '')}" for x in c["competencies"]])
+    slide(f"{a.get('name', '')} {'|' if LANG == 'en' else '—'} {tg.get('role', '')}", [tg.get("company", ""), *(x for x in [a.get("email"), a.get("phone")] if x)], big=c.get("headline", ""))
+    if c.get("competencies"): slide(T("핵심 역량"), [f"{x['name']}: {x.get('desc', '')}" for x in c["competencies"]])
     if c.get("experience"):
-        slide("경력 하이라이트", [ln for e in c["experience"] for ln in [f"{e['company']} · {e.get('role', '')} ({e.get('period', '')})"] + ["  " + x for x in (e.get("achievements") or [])[:3]]])
+        slide(T("경력 하이라이트"), [ln for e in c["experience"] for ln in [f"{e['company']}{' |' if LANG == 'en' else ' ·'} {e.get('role', '')} ({e.get('period', '')})"] + ["  " + x for x in (e.get("achievements") or [])[:3]]])
     for p in (c.get("projects") or [])[:4]:
         res = p.get("results"); res = res if isinstance(res, list) else [res] if res else []
-        slide(p["name"], [f"역할: {p.get('role', '')}", f"기술: {', '.join(p.get('stack', []))}", "성과:"] + ["  " + x for x in res])
-    if c.get("cover_letter"): slide("지원 동기와 기여", [s["heading"] for s in c["cover_letter"]])
+        slide(p["name"], [f"{T('역할')}: {p.get('role', '')}", f"{T('기술')}: {', '.join(p.get('stack', []))}", T("성과") + ":"] + ["  " + x for x in res])
+    if c.get("cover_letter"): slide(T("지원 동기와 기여"), [s["heading"] for s in c["cover_letter"]])
     for sl in prs.slides:                                  # 한글(ea) 글꼴 지정
         for sh_ in sl.shapes:
             if not sh_.has_text_frame: continue
@@ -213,22 +226,47 @@ def lint(c):
     return out
 
 
+# 영문 레주메 문장부호 점검 — references/english-resume.md §1
+PUNCT = [
+    (re.compile("·"), "가운뎃점(·) → and / 쉼표 / 슬래시"),
+    (re.compile(r"\d\s*~\s*\d|~\s*\d"), "물결표(~) → en dash(–)"),
+    (re.compile(r"\b\d{4}\.\d{1,2}\b"), "마침표 날짜(2022.03.) → Mar 2022 또는 03/2022"),
+    (re.compile(r"[A-Za-z0-9]\("), "괄호 앞 공백 없음 → 'Google (Seoul)'"),
+    (re.compile(r"[（），：；「」『』“”‘’]"), "전각·스마트 기호 → 반각 ASCII 로"),
+    (re.compile(r"\d\s+[–-]\s+\d|\S\s—\s\S"), "숫자만의 범위(2022 – 2023)·em dash 앞뒤 공백 제거(월 이름이 있는 'Mar 2022 – Dec 2023' 은 허용)"),
+]
+
+
+def punct_lint(c):
+    out = []
+    def walk(v, path):
+        if isinstance(v, str):
+            out.extend(f"{path}: {why} <- {v[:60]!r}" for rx, why in PUNCT if rx.search(v))
+        elif isinstance(v, list):
+            for i, x in enumerate(v): walk(x, f"{path}[{i}]")
+        elif isinstance(v, dict):
+            for k, x in v.items(): walk(x, f"{path}.{k}")
+    walk(c, "$")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("content"); ap.add_argument("--out", default=os.getcwd()); ap.add_argument("--prefix")
-    ap.add_argument("--no-pdf", action="store_true"); ap.add_argument("--font", default=os.environ.get("WS_FONT") or ("Apple SD Gothic Neo" if sys.platform == "darwin" else "Noto Sans CJK KR"))
+    ap.add_argument("--no-pdf", action="store_true"); ap.add_argument("--lang", choices=["ko", "en"], default="ko"); ap.add_argument("--font", default=os.environ.get("WS_FONT") or ("Apple SD Gothic Neo" if sys.platform == "darwin" else "Noto Sans CJK KR"))
     a = ap.parse_args()
+    global LANG; LANG = a.lang
     c = json.load(open(a.content, encoding="utf-8"))
     for k in ("applicant", "target"):
         if k not in c: sys.exit(f"ERROR: content.json 에 '{k}' 없음 (references/content-schema.md)")
     out = os.path.abspath(os.path.expanduser(a.out)); os.makedirs(out, exist_ok=True)
     pre = a.prefix or safe("_".join(x for x in [c["applicant"].get("name"), c["target"].get("company")] if x)) or "career"
     made = []
-    for title, fn in (("이력서", build_resume), ("경력기술서", build_career), ("자기소개서", build_cover)):
-        p = os.path.join(out, f"{pre}_{title}.docx"); fix_fonts(fn(c, a.font), a.font).save(p); made.append(p)
-    p = os.path.join(out, f"{pre}_지원요약.pptx"); build_deck(c, a.font).save(p); made.append(p)
+    for title, fn in ((T("이력서"), build_resume), (T("경력기술서"), build_career), (T("자기소개서"), build_cover)):
+        p = os.path.join(out, f"{pre}_{title.replace(' ', '-')}.docx"); fix_fonts(fn(c, a.font), a.font).save(p); made.append(p)
+    p = os.path.join(out, f"{pre}_{'Summary-Deck' if LANG == 'en' else '지원요약'}.pptx"); build_deck(c, a.font).save(p); made.append(p)
     pdf = {} if a.no_pdf else {os.path.basename(m): to_pdf(m, out) for m in made}
-    print(json.dumps({"files": made, "pdf": pdf, "sentences_without_numbers": [f"{k}: {x}" for k, x in lint(c)]}, ensure_ascii=False, indent=1))
+    print(json.dumps({"files": made, "pdf": pdf, "sentences_without_numbers": [f"{k}: {x}" for k, x in lint(c)], "punctuation_issues": punct_lint(c) if LANG == "en" else []}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

@@ -102,6 +102,16 @@ class CareerDocs(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         r = json.loads(p.stdout)
         self.assertEqual(len(r["files"]), 4); self.assertEqual(r["sentences_without_numbers"], ["A: 품질 개선"])
+        e = os.path.join(t, "e.json")
+        json.dump({"applicant": {"name": "Hong"}, "target": {"company": "Ex", "role": "Engineer"}, "headline": "Planning·Ops",
+                   "experience": [{"company": "Google(Seoul)", "role": "r", "period": "2022~2023", "achievements": ["Cut MTTR 6h to 20m"]},
+                                  {"company": "B", "role": "r", "period": "Mar 2022 – Dec 2023", "achievements": ["Cut cost 20%"]}]}, open(e, "w"))
+        p = run(sys.executable, os.path.join(SK, "tailoring-job-applications", "scripts", "build_career_docs.py"), e, "--out", t, "--no-pdf", "--lang", "en")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        r = json.loads(p.stdout); iss = "\n".join(r["punctuation_issues"])
+        self.assertTrue(all(k in iss for k in ("가운뎃점", "물결표", "괄호")), iss)
+        self.assertNotIn("Dec 2023", iss)
+        self.assertTrue(any(f.endswith("_Resume.docx") for f in r["files"]))
         shutil.rmtree(t)
 
 
