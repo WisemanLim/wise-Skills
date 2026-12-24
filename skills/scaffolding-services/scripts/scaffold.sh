@@ -286,7 +286,11 @@ __pycache__/
 .review/
 # secrets never enter an image build context (prod-secrets.sh files, OpenBao state)
 .secrets/
-secrets.*
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+secrets.env
 EOF
   mkdir -p "${stage}/.github/workflows"
   cp "${ASSETS}/common/ci/service.yml" "${stage}/.github/workflows/ci.yml"
