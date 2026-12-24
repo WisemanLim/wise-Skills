@@ -240,8 +240,9 @@
 
 ### 세션 캐시
 
-경로: `/tmp/.dist-ss-tui-<UID>.cache`  
-히스토리: `/tmp/.dist-ss-tui_history`
+경로: `${XDG_CACHE_HOME:-~/.cache}/dist-ss-tui/session.cache`  
+히스토리: `${XDG_CACHE_HOME:-~/.cache}/dist-ss-tui/history`  
+디렉토리 700 · 파일 600 권한이며, 본인 소유가 아닌 파일은 읽지 않는다.
 
 - 각 커맨드 실행 후 자동 저장 (저장소·workspace·인증방식·타겟·bootstrap상태)
 - 다음 실행 시 자동 로드

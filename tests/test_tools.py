@@ -26,11 +26,12 @@ class ToolTests(unittest.TestCase):
     def test_clean_dry_run_then_remove_only_target(self):
         target = self.root / 'target'; target.mkdir()
         metadata, keep = target / '.DS_Store', target / 'keep.txt'
+        cache = target / '__pycache__'; cache.mkdir(); (cache / 'a.pyc').write_text('x')
         metadata.write_text('temp'); keep.write_text('keep')
         self.cli('clean', '--dry-run', target)
         self.assertTrue(metadata.exists()); self.assertEqual(keep.read_text(), 'keep')
         self.cli('clean', '-y', target)
-        self.assertFalse(metadata.exists()); self.assertEqual(keep.read_text(), 'keep')
+        self.assertFalse(metadata.exists()); self.assertFalse(cache.exists()); self.assertEqual(keep.read_text(), 'keep')
 
     def test_bookmark_folder_global_and_dry_run(self):
         a = {'type': 'url', 'name': 'A', 'url': 'https://example.org/a'}

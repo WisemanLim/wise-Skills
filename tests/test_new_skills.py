@@ -64,12 +64,13 @@ class WiseFileTasks(unittest.TestCase):
         shutil.rmtree(t)
 
     def test_shorten_dry_run_and_apply(self):
-        t = tempfile.mkdtemp(); name = "가" * 90 + ".webloc"; open(os.path.join(t, name), "w").close()
-        run("bash", WISE, "shorten", "--dry-run", t)
+        # 187 bytes with a lower limit: Linux file systems cannot even create names over 255 bytes
+        t = tempfile.mkdtemp(); name = "가" * 60 + ".webloc"; open(os.path.join(t, name), "w").close()
+        run("bash", WISE, "shorten", "--dry-run", "--max-bytes", "120", t)
         self.assertTrue(os.path.exists(os.path.join(t, name)))
-        run("bash", WISE, "shorten", t)
+        run("bash", WISE, "shorten", "--max-bytes", "120", t)
         left = os.listdir(t)
-        self.assertEqual(len(left), 1); self.assertLessEqual(len(left[0].encode()), 255); self.assertTrue(left[0].endswith(".webloc"))
+        self.assertEqual(len(left), 1); self.assertLessEqual(len(left[0].encode()), 120); self.assertTrue(left[0].endswith(".webloc"))
         shutil.rmtree(t)
 
 

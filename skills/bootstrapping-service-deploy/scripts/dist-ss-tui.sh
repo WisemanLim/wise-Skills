@@ -35,27 +35,59 @@ BOOTSTRAP_DONE=0
 _PAT_CRED_FILE=""
 
 # ══ CACHE ═════════════════════════════════════════════════════════════
-_CACHE="/tmp/.dist-ss-tui-${UID}.cache"
+# Per-user private directory: files under a shared /tmp could be planted by another local user.
+_STATE_DIR="${XDG_CACHE_HOME:-${HOME:-/nonexistent}/.cache}/dist-ss-tui"
+_CACHE="${_STATE_DIR}/session.cache"
 
+# Create the state directory (0700); fails if it is not a directory owned by this user.
+state_dir_ready() {
+  ( umask 077; mkdir -p "${_STATE_DIR}" ) 2>/dev/null
+  [[ -d "${_STATE_DIR}" && ! -L "${_STATE_DIR}" && -O "${_STATE_DIR}" ]] \
+    && chmod 700 "${_STATE_DIR}" 2>/dev/null
+}
+
+# Only read regular files that this user owns.
+state_file_trusted() { [[ -f "$1" && ! -L "$1" && -O "$1" ]]; }
+
+# Replace a state file with stdin (mode 0600). Silently skipped when no private dir is available.
+state_write() {
+  local tmp
+  state_dir_ready || { cat >/dev/null; return 0; }
+  tmp="$(mktemp "${_STATE_DIR}/.tmp.XXXXXX" 2>/dev/null)" || { cat >/dev/null; return 0; }
+  cat > "${tmp}" && mv -f "${tmp}" "$1"
+}
+
+# Plain KEY=VALUE lines; values are single-line and are never evaluated as shell code.
 cache_save() {
-  {
-    printf 'CACHE_REPOS=%q\n'        "${INPUT_REPOS[*]:-}"
-    printf 'CACHE_WORKSPACE=%q\n'    "${WORKSPACE_DIR:-}"
-    printf 'CACHE_OPS=%q\n'          "${OPS_NAME:-}"
-    printf 'CACHE_AUTH=%q\n'         "${AUTH_METHOD:-}"
-    printf 'CACHE_USER=%q\n'         "${GITHUB_USERNAME:-}"
-    printf 'CACHE_TARGET=%q\n'       "${DEFAULT_TARGET:-}"
-    printf 'CACHE_BOOTSTRAPPED=%q\n' "${BOOTSTRAP_DONE:-0}"
-  } > "${_CACHE}"
-  chmod 600 "${_CACHE}"
+  local -a kv=(
+    "CACHE_REPOS=${INPUT_REPOS[*]:-}"
+    "CACHE_WORKSPACE=${WORKSPACE_DIR:-}"
+    "CACHE_OPS=${OPS_NAME:-}"
+    "CACHE_AUTH=${AUTH_METHOD:-}"
+    "CACHE_USER=${GITHUB_USERNAME:-}"
+    "CACHE_TARGET=${DEFAULT_TARGET:-}"
+    "CACHE_BOOTSTRAPPED=${BOOTSTRAP_DONE:-0}"
+  )
+  printf '%s\n' "${kv[@]//$'\n'/ }" | state_write "${_CACHE}"
 }
 
 cache_load() {
-  [[ -f "${_CACHE}" ]] || return 0
+  state_file_trusted "${_CACHE}" || return 0
   local CACHE_REPOS="" CACHE_WORKSPACE="" CACHE_OPS=""
   local CACHE_AUTH="" CACHE_USER="" CACHE_TARGET="" CACHE_BOOTSTRAPPED=""
-  # shellcheck disable=SC1090
-  . "${_CACHE}"
+  local line val
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    val="${line#*=}"
+    case "${line}" in
+      CACHE_REPOS=*)        CACHE_REPOS="${val}" ;;
+      CACHE_WORKSPACE=*)    CACHE_WORKSPACE="${val}" ;;
+      CACHE_OPS=*)          CACHE_OPS="${val}" ;;
+      CACHE_AUTH=*)         CACHE_AUTH="${val}" ;;
+      CACHE_USER=*)         CACHE_USER="${val}" ;;
+      CACHE_TARGET=*)       CACHE_TARGET="${val}" ;;
+      CACHE_BOOTSTRAPPED=*) [[ "${val}" == [01] ]] && CACHE_BOOTSTRAPPED="${val}" ;;
+    esac
+  done < "${_CACHE}"
   [[ -n "${CACHE_REPOS}" ]]        && read -r -a INPUT_REPOS <<< "${CACHE_REPOS}" || true
   [[ -n "${CACHE_WORKSPACE}" ]]    && WORKSPACE_DIR="${CACHE_WORKSPACE}"
   [[ -n "${CACHE_OPS}" ]]          && OPS_NAME="${CACHE_OPS}"
@@ -165,22 +197,21 @@ cinput() {
 
 # ══ REPL HISTORY ═══════════════════════════════════════════════════════
 declare -a REPL_HISTORY=()
-REPL_HIST_FILE="/tmp/.dist-ss-tui_history"
+REPL_HIST_FILE="${_STATE_DIR}/history"
 REPL_READ_RESULT=""
 
 load_history() {
-  [[ -f "${REPL_HIST_FILE}" ]] || return 0
+  state_file_trusted "${REPL_HIST_FILE}" || return 0
   while IFS= read -r line; do
     [[ -n "${line}" ]] && REPL_HISTORY+=("${line}")
   done < "${REPL_HIST_FILE}"
 }
 
 save_history() {
-  printf '' > "${REPL_HIST_FILE}"
   local h
   for h in "${REPL_HISTORY[@]:-}"; do
-    [[ -n "${h}" ]] && printf '%s\n' "${h}" >> "${REPL_HIST_FILE}"
-  done
+    if [[ -n "${h}" ]]; then printf '%s\n' "${h}"; fi
+  done | state_write "${REPL_HIST_FILE}"
 }
 
 # ══ REPL LINE EDITOR (autocomplete + history + cursor) ════════════════
@@ -414,7 +445,7 @@ detect_os() {
         case "${ID_LIKE:-$ID}" in
           *debian*|*ubuntu*)
             OS_FAMILY="debian"; PKG_MGR="apt"
-            PKG_INSTALL="sudo apt-get update && sudo apt-get install -y" ;;
+            PKG_INSTALL="sudo apt-get install -y" ;;
           *fedora*|*rhel*|*centos*|*rocky*|*almalinux*)
             OS_FAMILY="fedora"
             command -v dnf >/dev/null 2>&1 && PKG_MGR="dnf" || PKG_MGR="yum"
@@ -435,8 +466,13 @@ install_pkg() {
   [[ -n "${PKG_INSTALL}" ]] || die "No package manager — install ${pkg} manually."
   clog "Installing ${pkg}…"
   local tmpf; tmpf="$(mktemp)"; local rc=0
-  # shellcheck disable=SC2086
-  eval "${PKG_INSTALL} ${pkg}" >"${tmpf}" 2>&1 || rc=$?
+  # Word-split into argv (a package list like "docker docker-compose" is allowed); never re-parsed as shell code.
+  local -a installer pkgs
+  read -r -a installer <<< "${PKG_INSTALL}"
+  read -r -a pkgs <<< "${pkg}"
+  {
+    if [[ "${PKG_MGR}" == "apt" ]]; then sudo apt-get update; fi && "${installer[@]}" "${pkgs[@]}"
+  } >"${tmpf}" 2>&1 || rc=$?
   rm -f "${tmpf}"
   (( rc != 0 )) && die "Failed to install ${pkg} (rc=${rc})"
   cok "Installed: ${pkg}"
@@ -583,14 +619,14 @@ ensure_make() {
 }
 
 install_node_debian() {
-  clog "Installing Node.js 20 LTS via NodeSource (Debian/Ubuntu)"
-  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  clog "Installing Node.js 22 LTS via NodeSource (Debian/Ubuntu)"
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   sudo apt-get install -y nodejs
 }
 
 install_node_rhel() {
-  clog "Installing Node.js 20 LTS via NodeSource (RHEL/Fedora)"
-  curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo -E bash -
+  clog "Installing Node.js 22 LTS via NodeSource (RHEL/Fedora)"
+  curl -fsSL https://rpm.nodesource.com/setup_22.x | sudo -E bash -
   sudo "${PKG_MGR}" install -y nodejs
 }
 
@@ -598,9 +634,9 @@ ensure_node() {
   if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
     ok "node: $(node --version), npm: $(npm --version)"; return
   fi
-  clog "Node.js missing — installing Node.js 20 LTS"
+  clog "Node.js missing — installing Node.js 22 LTS"
   case "${OS_KIND}" in
-    macos) install_pkg "node@20" ;;
+    macos) install_pkg "node@22" ;;
     linux)
       case "${OS_FAMILY}" in
         debian) install_node_debian ;;
@@ -842,7 +878,7 @@ dump_unhealthy_logs() {
     clog "── ${name} (${status}) ──"
     local logs
     (( use_sg )) \
-      && logs="$(sg docker -c "docker logs --tail=40 '${name}' 2>&1" || true)" \
+      && logs="$(sg docker -c "docker logs --tail=40 $(printf '%q' "${name}") 2>&1" || true)" \
       || logs="$(docker logs --tail=40 "${name}" 2>&1 || true)"
     while IFS= read -r line; do cprint "${C_DIM}  ${line}${C_RST}"; done <<< "${logs}"
   done <<< "${listing}"
@@ -1132,7 +1168,7 @@ handle_dist_run() {
     clog "Running: ${ucmd}"
     local rc=0
     if [[ "${OS_KIND}" == "linux" && "${DAEMON_NEEDS_SG:-0}" -eq 1 ]] && command -v sg >/dev/null 2>&1; then
-      sg docker -c "cd \"${OPS_DIR}\" && ${ucmd}" || rc=$?
+      sg docker -c "cd $(printf '%q' "${OPS_DIR}") && ${ucmd}" || rc=$?
     else
       ( cd "${OPS_DIR}" && bash -c "${ucmd}" ) || rc=$?
     fi
@@ -1148,7 +1184,7 @@ handle_dist_run() {
 
   local tmpf; tmpf="$(mktemp)"; local exit_code=0
   if [[ "${OS_KIND}" == "linux" && "${DAEMON_NEEDS_SG:-0}" -eq 1 ]] && command -v sg >/dev/null 2>&1; then
-    sg docker -c "cd \"${OPS_DIR}\" && make ${target}" >"${tmpf}" 2>&1 || exit_code=$?
+    sg docker -c "$(printf 'cd %q && make %q' "${OPS_DIR}" "${target}")" >"${tmpf}" 2>&1 || exit_code=$?
   else
     ( cd "${OPS_DIR}" && make "${target}" ) >"${tmpf}" 2>&1 || exit_code=$?
   fi
@@ -1183,7 +1219,7 @@ print_welcome() {
   printf '    %s! <command>%s             셸 명령 실행 후 결과 출력\n'             "${C_BOLD}" "${C_RST}"
   printf '  %s─────────────────────────────────────────────────────────────────────────────%s\n' "${C_DIM}" "${C_RST}"
   printf '\n'
-  if [[ -f "${_CACHE}" ]]; then
+  if state_file_trusted "${_CACHE}"; then
     printf '  %s⚡ 이전 세션 캐시 로드됨.%s\n\n' "${C_YELLOW}" "${C_RST}"
   fi
 }
@@ -1258,7 +1294,7 @@ run_cli_mode() {
   clog "Executing: make -C \"${OPS_DIR}\" ${target}"
   local exit_code=0
   if [[ "${OS_KIND}" == "linux" && "${DAEMON_NEEDS_SG:-0}" -eq 1 ]] && command -v sg >/dev/null 2>&1; then
-    sg docker -c "cd \"${OPS_DIR}\" && make ${target}" || exit_code=$?
+    sg docker -c "$(printf 'cd %q && make %q' "${OPS_DIR}" "${target}")" || exit_code=$?
   else
     ( cd "${OPS_DIR}" && make "${target}" ) || exit_code=$?
   fi

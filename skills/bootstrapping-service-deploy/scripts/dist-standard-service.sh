@@ -160,7 +160,7 @@ detect_os() {
         case "${ID_LIKE:-$ID}" in
           *debian*|*ubuntu*)
             OS_FAMILY="debian"; PKG_MGR="apt"
-            PKG_INSTALL="sudo apt-get update && sudo apt-get install -y" ;;
+            PKG_INSTALL="sudo apt-get install -y" ;;
           *fedora*|*rhel*|*centos*|*rocky*|*almalinux*)
             OS_FAMILY="fedora"
             if command -v dnf >/dev/null 2>&1; then PKG_MGR="dnf"; else PKG_MGR="yum"; fi
@@ -179,8 +179,12 @@ install_pkg() {
   local pkg="$1"
   [[ -n "${PKG_INSTALL}" ]] || die "No package manager — install ${pkg} manually."
   log "Installing ${pkg} …"
-  # shellcheck disable=SC2086
-  eval "${PKG_INSTALL} ${pkg}"
+  # Word-split into argv (a package list like "docker docker-compose" is allowed); never re-parsed as shell code.
+  local -a installer pkgs
+  read -r -a installer <<< "${PKG_INSTALL}"
+  read -r -a pkgs <<< "${pkg}"
+  if [[ "${PKG_MGR}" == "apt" ]]; then sudo apt-get update || return; fi
+  "${installer[@]}" "${pkgs[@]}"
 }
 
 ensure_cmd() {
@@ -472,14 +476,14 @@ ensure_make() {
 }
 
 install_node_debian() {
-  log "Installing Node.js 20 LTS via NodeSource (Debian/Ubuntu)"
-  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  log "Installing Node.js 22 LTS via NodeSource (Debian/Ubuntu)"
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   sudo apt-get install -y nodejs
 }
 
 install_node_rhel() {
-  log "Installing Node.js 20 LTS via NodeSource (RHEL/Fedora)"
-  curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo -E bash -
+  log "Installing Node.js 22 LTS via NodeSource (RHEL/Fedora)"
+  curl -fsSL https://rpm.nodesource.com/setup_22.x | sudo -E bash -
   sudo "${PKG_MGR}" install -y nodejs
 }
 
@@ -487,9 +491,9 @@ ensure_node() {
   if command -v node >/dev/null 2>&1 && command -v npm >/dev/null 2>&1; then
     ok "node: $(node --version), npm: $(npm --version)"; return
   fi
-  log "Node.js missing — installing Node.js 20 LTS"
+  log "Node.js missing — installing Node.js 22 LTS"
   case "${OS_KIND}" in
-    macos) install_pkg "node@20" ;;
+    macos) install_pkg "node@22" ;;
     linux)
       case "${OS_FAMILY}" in
         debian) install_node_debian ;;
@@ -798,7 +802,7 @@ run_user_commands() {
     if [[ "${OS_KIND}" == "linux" ]] \
        && [[ "${DAEMON_NEEDS_SG:-0}" -eq 1 ]] \
        && command -v sg >/dev/null 2>&1; then
-      sg docker -c "cd \"${OPS_DIR}\" && ${ucmd}" || rc=$?
+      sg docker -c "cd $(printf '%q' "${OPS_DIR}") && ${ucmd}" || rc=$?
     else
       ( cd "${OPS_DIR}" && bash -c "${ucmd}" ) || rc=$?
     fi
@@ -854,11 +858,11 @@ choose_and_run() {
   # If current shell lacks 'docker' supplementary group (Linux), wrap exec
   # in `sg docker -c` so make recipes can talk to /var/run/docker.sock
   # without a re-login. Trust ensure_docker's DAEMON_NEEDS_SG flag.
-  local cmd="make -C \"${OPS_DIR}\" ${target}"
-  local wrapped="${cmd}"
+  local wrapped="make -C \"${OPS_DIR}\" ${target}" use_sg=0
   if [[ "${OS_KIND}" == "linux" ]] \
      && [[ "${DAEMON_NEEDS_SG:-0}" -eq 1 ]] \
      && command -v sg >/dev/null 2>&1; then
+    use_sg=1
     wrapped="sg docker -c 'cd \"${OPS_DIR}\" && make ${target}'"
   fi
 
@@ -873,8 +877,8 @@ choose_and_run() {
   esac
   log "Running: ${wrapped}"
   local exit_code=0
-  if [[ "${wrapped}" == sg* ]]; then
-    eval "${wrapped}" || exit_code=$?
+  if (( use_sg )); then
+    sg docker -c "$(printf 'cd %q && make %q' "${OPS_DIR}" "${target}")" || exit_code=$?
   else
     ( cd "${OPS_DIR}" && make "${target}" ) || exit_code=$?
   fi
@@ -914,7 +918,7 @@ dump_unhealthy_logs() {
     echo "" >&2
     log "── logs: ${name} (${status}) ──"
     if (( use_sg )); then
-      sg docker -c "docker logs --tail=80 '${name}' 2>&1" >&2 || true
+      sg docker -c "docker logs --tail=80 $(printf '%q' "${name}") 2>&1" >&2 || true
     else
       docker logs --tail=80 "${name}" >&2 2>&1 || true
     fi

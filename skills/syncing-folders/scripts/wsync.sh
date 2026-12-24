@@ -41,14 +41,14 @@ excl_add() {
   local p; excl_seed || return 1
   for p in "$@"; do
     [[ -z "$p" ]] && continue
-    if excludes | grep -Fxq -- "$p"; then echo "이미 존재: $p"
+    if grep -Fxq -- "$p" <<< "$(excludes)"; then echo "이미 존재: $p"
     else printf '%s\n' "$p" >> "$EXCL_FILE" && echo "추가: $p"; fi
   done
 }
 excl_del() {
   local p tmp; excl_seed || return 1
   for p in "$@"; do
-    if excludes | grep -Fxq -- "$p"; then
+    if grep -Fxq -- "$p" <<< "$(excludes)"; then
       tmp=$(mktemp) && grep -Fxv -- "$p" "$EXCL_FILE" > "$tmp"; mv "$tmp" "$EXCL_FILE" && echo "삭제: $p"
     else echo "없음: $p"; fi
   done
@@ -85,8 +85,8 @@ $PROG (Wise Sync) - 증분 동기화 + 삭제분 .recycle 이동 (멀티 플랫�
 예시:
   $PROG /data/ /mnt/backup -aH                 # data 의 내용만 backup 으로 (최소 출력)
   $PROG --detail /data/ /mnt/backup -aH        # 진행 상황 상세 모니터링
-  $PROG /Users/wise/.claude ./a/ -a            # ./a/.claude/ 생성 후 복사
-  $PROG /Users/wise/Developer/wise-* ./Developer/ -a   # wise-a, wise-b ... 디렉터리째 복사
+  $PROG ~/.claude ./a/ -a                      # ./a/.claude/ 생성 후 복사
+  $PROG ~/Developer/wise-* ./Developer/ -a     # wise-a, wise-b ... 디렉터리째 복사
   $PROG --sudo /etc /backup/ -a -n             # root 권한 dry-run
   $PROG --no-recycle /data/ /backup/ -a        # 추가/수정만 반영, target 파일은 보존
   $PROG user@host:/data /backup -a -e "ssh -p 2222"

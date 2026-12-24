@@ -11,7 +11,7 @@ done
 HERE="$(cd "$(dirname "$SELF")" && pwd)"
 # 설치본: <skills>/<skill>/scripts/wise → <skills> · 저장소: <repo>/bin/wise → <repo>/skills
 if [ -d "$HERE/../skills" ]; then ROOT="$(cd "$HERE/../skills" && pwd)"; else ROOT="$(cd "$HERE/../.." && pwd)"; fi
-VERSION="1.0.0"
+VERSION="2.0.0"
 
 die() { printf 'wise: %s\n' "$*" >&2; exit 1; }
 

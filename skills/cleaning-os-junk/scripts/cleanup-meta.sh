@@ -194,11 +194,15 @@ add_exclude_pattern() {
 add_default_temporary_patterns() {
   local os="$1"
 
+  # Leftovers that travel between systems (shared disks, archives, repos).
+  add_file_pattern ".DS_Store"
+  add_file_pattern "._*"
+  add_file_pattern "Thumbs.db"
+  add_dir_pattern "__pycache__"
+
   case "$os" in
     macos)
-      add_file_pattern ".DS_Store"
       add_file_pattern ".AppleDouble"
-      add_file_pattern "._*"
       add_file_pattern ".LSOverride"
       # add_file_pattern "Icon"$'\r'
       add_file_pattern ".apdisk"
@@ -224,7 +228,6 @@ add_default_temporary_patterns() {
       add_dir_pattern "@tmp"
       ;;
     windows)
-      add_file_pattern "Thumbs.db"
       add_file_pattern "Desktop.ini"
       add_file_pattern "*.tmp"
       add_file_pattern "*.temp"

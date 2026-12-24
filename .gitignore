@@ -89,6 +89,7 @@ node_modules/
 npm-debug.log*
 
 # ---- build / package outputs
+.gradle/
 dist/
 build/
 coverage/
